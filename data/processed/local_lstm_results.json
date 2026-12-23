@@ -1,0 +1,115 @@
+{
+  "note": "Real CPU-verified Keras Embedding+LSTM preliminary run (2 EN + 3 TR sources, 17.1k, 4 epochs, pure TFLITE_BUILTINS export).",
+  "params": 1301745,
+  "vocab_size": 20000,
+  "train_rows": 17104,
+  "epochs_ran": 3,
+  "train_seconds": 81.76,
+  "inference_ms_per_review": 0.564,
+  "history": {
+    "accuracy": [
+      0.7175,
+      0.8669,
+      0.9086
+    ],
+    "loss": [
+      0.5377,
+      0.321,
+      0.2351
+    ],
+    "val_accuracy": [
+      0.8405,
+      0.8025,
+      0.788
+    ],
+    "val_loss": [
+      0.3676,
+      0.4832,
+      0.6975
+    ]
+  },
+  "en_test": {
+    "n": 24797,
+    "accuracy": 0.815,
+    "precision": 0.8768,
+    "recall": 0.7344,
+    "f1": 0.7993,
+    "confusion_matrix": [
+      [
+        11075,
+        1283
+      ],
+      [
+        3304,
+        9135
+      ]
+    ],
+    "roc_auc": 0.8984
+  },
+  "en_rt_test": {
+    "n": 1066,
+    "accuracy": 0.7411,
+    "precision": 0.7212,
+    "recall": 0.7861,
+    "f1": 0.7522,
+    "confusion_matrix": [
+      [
+        371,
+        162
+      ],
+      [
+        114,
+        419
+      ]
+    ],
+    "roc_auc": 0.8115
+  },
+  "tr_test": {
+    "n": 5000,
+    "accuracy": 0.8554,
+    "precision": 0.8533,
+    "recall": 0.8584,
+    "f1": 0.8558,
+    "confusion_matrix": [
+      [
+        2131,
+        369
+      ],
+      [
+        354,
+        2146
+      ]
+    ],
+    "roc_auc": 0.9277
+  },
+  "tflite_comparison": {
+    "fp32": {
+      "file": "film_nabzi_lstm_fp32.tflite",
+      "size_kb": 5557.0,
+      "size_mb": 5.43,
+      "latency_ms_per_review": 1.641,
+      "max_abs_diff_vs_keras": 0.0,
+      "sample300_accuracy": 0.83,
+      "sample300_f1": 0.8235
+    },
+    "dynamic": {
+      "file": "film_nabzi_lstm_dynamic.tflite",
+      "size_kb": 1750.4,
+      "size_mb": 1.71,
+      "latency_ms_per_review": 1.134,
+      "max_abs_diff_vs_keras": 0.01614,
+      "sample300_accuracy": 0.83,
+      "sample300_f1": 0.8235
+    },
+    "fp16": {
+      "file": "film_nabzi_lstm_fp16.tflite",
+      "size_kb": 3015.7,
+      "size_mb": 2.95,
+      "latency_ms_per_review": 1.814,
+      "max_abs_diff_vs_keras": 0.00023,
+      "sample300_accuracy": 0.83,
+      "sample300_f1": 0.8235
+    }
+  },
+  "max_parity_diff_keras_vs_tflite": 0.00301
+}

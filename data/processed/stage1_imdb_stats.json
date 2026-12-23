@@ -1,0 +1,75 @@
+{
+  "source": "stanfordnlp/imdb (Maas et al., 2011)",
+  "total_rows": 50000,
+  "train_rows": 25000,
+  "test_rows": 25000,
+  "class_counts_total": {
+    "negatif_0": 25000,
+    "pozitif_1": 25000
+  },
+  "class_counts_train": {
+    "negatif_0": 12500,
+    "pozitif_1": 12500
+  },
+  "class_counts_test": {
+    "negatif_0": 12500,
+    "pozitif_1": 12500
+  },
+  "missing_values": 0,
+  "empty_texts": 0,
+  "exact_duplicates_total": 418,
+  "exact_duplicates_train": 96,
+  "exact_duplicates_test": 199,
+  "cross_split_exact_overlaps": 123,
+  "clean_text_duplicates_total": 424,
+  "conflicting_duplicate_labels": 0,
+  "html_br_review_count": 29200,
+  "html_br_review_pct": 58.4,
+  "html_br_tag_occurrences": 201948,
+  "html_any_tag_review_count": 29202,
+  "html_any_tag_review_pct": 58.4,
+  "html_entity_review_count": 11,
+  "raw_word_length_stats": {
+    "min": 4,
+    "p5": 63.0,
+    "p25": 126.0,
+    "median": 173.0,
+    "mean": 231.15694,
+    "std": 171.3422838351246,
+    "p75": 280.0,
+    "p90": 451.0,
+    "p95": 590.0,
+    "p99": 908.0,
+    "max": 2470
+  },
+  "clean_token_length_stats": {
+    "min": 7,
+    "p5": 64.0,
+    "p25": 127.75,
+    "median": 174.0,
+    "mean": 232.47162,
+    "std": 171.66180575356768,
+    "p75": 282.0,
+    "p90": 454.0,
+    "p95": 592.0,
+    "p99": 906.0,
+    "max": 2503
+  },
+  "clean_pos_mean": 233.95,
+  "clean_pos_median": 173.5,
+  "clean_neg_mean": 231.0,
+  "clean_neg_median": 175.0,
+  "truncation_rate_pct": {
+    "50": 97.62,
+    "100": 87.8,
+    "200": 41.28,
+    "300": 22.47,
+    "500": 7.86
+  },
+  "length_buckets": {
+    "kisa_<=100": 6099,
+    "orta_101_300": 32668,
+    "uzun_>300": 11233
+  },
+  "html_example_snippet": "I rented I AM CURIOUS-YELLOW from my video store because of all the controversy that surrounded it when it was first released in 1967. I also heard that at first it was seized by U.S. customs if it ever tried to enter this country, therefore being a fan of films considered \"contr"
+}

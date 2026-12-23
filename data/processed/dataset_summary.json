@@ -1,0 +1,89 @@
+{
+  "seed": 42,
+  "imdb": {
+    "raw_total": 50000,
+    "conflicting_keys_removed": 0,
+    "train_clean": 21061,
+    "val_clean": 3717,
+    "test_clean": 24797,
+    "train_overlap_with_test_after": 0
+  },
+  "turkish": {
+    "merged_before_dedup": 102441,
+    "conflicting_keys_removed": 83,
+    "merged_after_dedup": 92875,
+    "star_rated_neg_available": 13897,
+    "star_rated_pos_available": 45067,
+    "tr_train": 37400,
+    "tr_val": 6600,
+    "tr_test": 5000,
+    "tr_train_sources": {
+      "tflai_beyazperde": 28247,
+      "humir_movie_filtered": 9062,
+      "bp300_acl2023": 91
+    },
+    "tr_test_sources": {
+      "tflai_beyazperde": 4831,
+      "bp300_acl2023": 169
+    },
+    "overlap_train_test_check": 0
+  },
+  "augmentation_train_only": {
+    "total": 6552,
+    "by_method": {
+      "aug_typo": 4000,
+      "aug_diacritics_strip": 2500,
+      "synthetic_template": 52
+    },
+    "by_lang": {
+      "tr": 4532,
+      "en": 2020
+    }
+  },
+  "test_length_comparison": {
+    "en_test_mean_tokens": 230.0,
+    "en_test_median_tokens": 174.0,
+    "tr_test_mean_tokens": 42.9,
+    "tr_test_median_tokens": 25.0,
+    "tr_test_buckets": {
+      "kisa_<=20": 1959,
+      "orta_21_60": 2218,
+      "uzun_>60": 823
+    },
+    "en_test_buckets": {
+      "kisa_<=100": 3094,
+      "orta_101_300": 16269,
+      "uzun_>300": 5434
+    }
+  },
+  "leakage_checks": {
+    "en_train_test_overlap": 0,
+    "en_val_test_overlap": 0,
+    "tr_train_test_overlap": 0,
+    "tr_val_test_overlap": 0,
+    "aug_in_val_or_test": 0,
+    "rt_imdb_overlap": 0,
+    "rt_train_test_overlap": 0
+  },
+  "planned_colab_translation": {
+    "model": "Helsinki-NLP/opus-mt-tc-big-en-tr",
+    "license": "CC-BY-4.0",
+    "citation": "Tiedemann & Thottingal (2020), EAMT",
+    "subset_size": 10000,
+    "source_split": "en_train (strictly isolated from val/test via pair_id)"
+  },
+  "rotten_tomatoes": {
+    "source": "cornell-movie-review-data/rotten_tomatoes (Pang & Lee, ACL 2005)",
+    "license_note": "HF kartında unknown; Cornell CS akademik araştırma veri seti",
+    "raw_total": 10662,
+    "train_clean": 8527,
+    "val_clean": 1066,
+    "test_clean": 1066,
+    "test_neg": 533,
+    "test_pos": 533,
+    "mean_tokens_test": 19.1,
+    "median_tokens_test": 18.5,
+    "overlap_with_imdb": 0,
+    "overlap_train_test_rt": 0
+  }
+}

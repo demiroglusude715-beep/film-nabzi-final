@@ -1,0 +1,177 @@
+[
+  {
+    "text": "IŞIK harika ama senaryo hiç iyi değil 👍",
+    "lang": "tr",
+    "clean_text": "ışık harika ama senaryo hiç iyi değil emoji_thumbs_up",
+    "keras_prob": 0.92129,
+    "tflite_prob": 0.92178
+  },
+  {
+    "text": "İYİ film değildi, zaman kaybı 😡",
+    "lang": "tr",
+    "clean_text": "iyi film değildi zaman kaybı emoji_angry",
+    "keras_prob": 0.09124,
+    "tflite_prob": 0.09162
+  },
+  {
+    "text": "Harika film 🤮",
+    "lang": "tr",
+    "clean_text": "harika film emoji_vomit",
+    "keras_prob": 0.88013,
+    "tflite_prob": 0.88025
+  },
+  {
+    "text": "Hiç fena değilmiş baya beğendim 🔥",
+    "lang": "tr",
+    "clean_text": "hiç fena değilmiş baya beğendim emoji_fire",
+    "keras_prob": 0.87777,
+    "tflite_prob": 0.87757
+  },
+  {
+    "text": "Film 124 dakika sürüyor.",
+    "lang": "tr",
+    "clean_text": "film 124 dakika sürüyor",
+    "keras_prob": 0.39119,
+    "tflite_prob": 0.39125
+  },
+  {
+    "text": "İlk başta sıkıcı sandım ama sonu efsaneydi 👏",
+    "lang": "tr",
+    "clean_text": "ilk başta sıkıcı sandım ama sonu efsaneydi emoji_clap",
+    "keras_prob": 0.26923,
+    "tflite_prob": 0.26995
+  },
+  {
+    "text": "Çok kötü bir yapım, uyuyakaldım 😴",
+    "lang": "tr",
+    "clean_text": "çok kötü bir yapım uyuyakaldım emoji_sleep",
+    "keras_prob": 0.17898,
+    "tflite_prob": 0.17898
+  },
+  {
+    "text": "cok guzel film kacirmayin",
+    "lang": "tr",
+    "clean_text": "cok guzel film kacirmayin",
+    "keras_prob": 0.88462,
+    "tflite_prob": 0.88482
+  },
+  {
+    "text": "Oyunculuk next level ama ending zayıf.",
+    "lang": "mixed",
+    "clean_text": "oyunculuk next level ama ending zayıf",
+    "keras_prob": 0.18979,
+    "tflite_prob": 0.1909
+  },
+  {
+    "text": "I loved this movie on IMDB, absolute masterpiece!",
+    "lang": "en",
+    "clean_text": "i loved this movie on imdb absolute masterpiece !",
+    "keras_prob": 0.72638,
+    "tflite_prob": 0.72672
+  },
+  {
+    "text": "Total waste of time, terrible plot 👎",
+    "lang": "en",
+    "clean_text": "total waste of time terrible plot emoji_thumbs_down",
+    "keras_prob": 0.00793,
+    "tflite_prob": 0.00794
+  },
+  {
+    "text": "Not bad at all, actually really enjoyed it.",
+    "lang": "en",
+    "clean_text": "not bad at all actually really enjoyed it",
+    "keras_prob": 0.39374,
+    "tflite_prob": 0.39375
+  },
+  {
+    "text": "Amazing masterpiece 😴🤮",
+    "lang": "en",
+    "clean_text": "amazing masterpiece emoji_sleep emoji_vomit",
+    "keras_prob": 0.85508,
+    "tflite_prob": 0.85521
+  },
+  {
+    "text": "Great trailer, awful movie.",
+    "lang": "en",
+    "clean_text": "great trailer awful movie",
+    "keras_prob": 0.24034,
+    "tflite_prob": 0.23967
+  },
+  {
+    "text": "The acting was brilliant and music unforgettable.",
+    "lang": "en",
+    "clean_text": "the acting was brilliant and music unforgettable",
+    "keras_prob": 0.81383,
+    "tflite_prob": 0.81341
+  },
+  {
+    "text": "Olum bu filmleri insanlar izliyor ya.... düzgün bir şeyler çekin biraz ya....Böyle şeyleri çekip aranızda izleyip eğlenebilirsiniz ama gösterime sokmayın lütfen...bizim de bi  sine",
+    "lang": "tr",
+    "clean_text": "olum bu filmleri insanlar izliyor ya düzgün bir şeyler çekin biraz ya böyle şeyleri çekip aranızda izleyip eğlenebilirsiniz ama gösterime sokmayın lütfen bizim de bi sine",
+    "keras_prob": 0.3514,
+    "tflite_prob": 0.3504
+  },
+  {
+    "text": "BEN GEÇENLERDE TRT DE SEYRETTİM ÇOK BERBATTI DUBLAJ AMA OLSUN YİNDE SEYRETTİM YA BAYILIYORUM ÇÜNKÜ FİLME",
+    "lang": "tr",
+    "clean_text": "ben geçenlerde trt de seyrettim çok berbattı dublaj ama olsun yinde seyrettim ya bayılıyorum çünkü filme",
+    "keras_prob": 0.77777,
+    "tflite_prob": 0.77731
+  },
+  {
+    "text": "pete ve johnny ross kardeşler san franciscoda maliyeden sorumlu iki kardeştir ama pete kötü bir komploya düşürülerek öldürülür.san franciscoda teğmen olan frank bullitt tutkulu pol",
+    "lang": "tr",
+    "clean_text": "pete ve johnny ross kardeşler san franciscoda maliyeden sorumlu iki kardeştir ama pete kötü bir komploya düşürülerek öldürülür san franciscoda teğmen olan frank bullitt tutkulu pol",
+    "keras_prob": 0.44473,
+    "tflite_prob": 0.44523
+  },
+  {
+    "text": "sadece 72 dakika süren bu kısa filmde anlatılmak istenen konu bence çok sığ ve sıkıcı.bir kere bu film konu olarak testere 1'e çok benziyor bence.tek farkı onda kan ve işkence vard",
+    "lang": "tr",
+    "clean_text": "sadece 72 dakika süren bu kısa filmde anlatılmak istenen konu bence çok sığ ve sıkıcı bir kere bu film konu olarak testere 1e çok benziyor bence tek farkı onda kan ve işkence vard",
+    "keras_prob": 0.02636,
+    "tflite_prob": 0.02642
+  },
+  {
+    "text": "Cok cok kotu bir film . Film sacmalıklarla dolu hangi birini soylesemki . Tamer karadaglı suc mahaline tekrar gidiyor kenardaki sandıgı acıyor icindeki kasateleri buluyor Bi de ne ",
+    "lang": "tr",
+    "clean_text": "cok cok kotu bir film film sacmalıklarla dolu hangi birini soylesemki tamer karadaglı suc mahaline tekrar gidiyor kenardaki sandıgı acıyor icindeki kasateleri buluyor bi de ne",
+    "keras_prob": 0.48812,
+    "tflite_prob": 0.48776
+  },
+  {
+    "text": "lovingly photographed in the manner of a golden book sprung to life , stuart little 2 manages sweetness largely without stickiness .",
+    "lang": "en",
+    "clean_text": "lovingly photographed in the manner of a golden book sprung to life stuart little 2 manages sweetness largely without stickiness",
+    "keras_prob": 0.42727,
+    "tflite_prob": 0.42839
+  },
+  {
+    "text": "consistently clever and suspenseful .",
+    "lang": "en",
+    "clean_text": "consistently clever and suspenseful",
+    "keras_prob": 0.62917,
+    "tflite_prob": 0.62941
+  },
+  {
+    "text": "it's like a \" big chill \" reunion of the baader-meinhof gang , only these guys are more harmless pranksters than political activists .",
+    "lang": "en",
+    "clean_text": "its like a big chill reunion of the baader meinhof gang only these guys are more harmless pranksters than political activists",
+    "keras_prob": 0.35632,
+    "tflite_prob": 0.35588
+  },
+  {
+    "text": "the story gives ample opportunity for large-scale action and suspense , which director shekhar kapur supplies with tremendous skill .",
+    "lang": "en",
+    "clean_text": "the story gives ample opportunity for large scale action and suspense which director shekhar kapur supplies with tremendous skill",
+    "keras_prob": 0.73323,
+    "tflite_prob": 0.73243
+  },
+  {
+    "text": "red dragon \" never cuts corners .",
+    "lang": "en",
+    "clean_text": "red dragon never cuts corners",
+    "keras_prob": 0.41203,
+    "tflite_prob": 0.412
+  }
+]

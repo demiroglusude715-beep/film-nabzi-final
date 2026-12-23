@@ -1,0 +1,26 @@
+{
+  "hard_real_total": 1184,
+  "hard_real_by_lang_category": {
+    "en_argo": 120,
+    "en_dolayli_anlatim": 120,
+    "en_emoji_ve_ifade": 120,
+    "en_karisik_duygu": 120,
+    "en_olumsuzluk": 120,
+    "tr_argo": 120,
+    "tr_dolayli_anlatim": 19,
+    "tr_emoji_ve_ifade": 120,
+    "tr_karisik_duygu": 120,
+    "tr_kod_karistirma": 30,
+    "tr_olumsuzluk": 55,
+    "tr_yazim_karaktersiz": 120
+  },
+  "irony_tr_rows": 600,
+  "irony_tr_labels": {
+    "1": 300,
+    "0": 300
+  },
+  "irony_en_train_rows": 2862,
+  "irony_en_test_rows": 784,
+  "tr_ambiguous_3star_rows": 600,
+  "synthetic_diagnostic_rows": 12
+}

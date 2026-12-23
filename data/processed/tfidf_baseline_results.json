@@ -1,0 +1,957 @@
+{
+  "model_name": "TF-IDF (1-2 gram, 40k) + Logistic Regression (C=2.0)",
+  "ablation": [
+    {
+      "setting": "Yalnizca_EN_IMDB",
+      "train_rows": 21061,
+      "features": 40000,
+      "train_seconds": 28.57,
+      "inference_ms_per_review": 0.633,
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.9035,
+        "precision": 0.8996,
+        "recall": 0.9092,
+        "f1": 0.9044,
+        "confusion_matrix": [
+          [
+            11096,
+            1262
+          ],
+          [
+            1130,
+            11309
+          ]
+        ],
+        "roc_auc": 0.9656
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.7467,
+        "precision": 0.7045,
+        "recall": 0.8499,
+        "f1": 0.7704,
+        "confusion_matrix": [
+          [
+            343,
+            190
+          ],
+          [
+            80,
+            453
+          ]
+        ],
+        "roc_auc": 0.834
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.5764,
+        "precision": 0.5477,
+        "recall": 0.8772,
+        "f1": 0.6744,
+        "confusion_matrix": [
+          [
+            689,
+            1811
+          ],
+          [
+            307,
+            2193
+          ]
+        ],
+        "roc_auc": 0.6441
+      }
+    },
+    {
+      "setting": "EN_IMDB_plus_RottenTomatoes",
+      "train_rows": 29588,
+      "features": 40000,
+      "train_seconds": 29.34,
+      "inference_ms_per_review": 0.6339,
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.9041,
+        "precision": 0.9031,
+        "recall": 0.9059,
+        "f1": 0.9045,
+        "confusion_matrix": [
+          [
+            11149,
+            1209
+          ],
+          [
+            1170,
+            11269
+          ]
+        ],
+        "roc_auc": 0.9668
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.8039,
+        "precision": 0.7914,
+        "recall": 0.8255,
+        "f1": 0.8081,
+        "confusion_matrix": [
+          [
+            417,
+            116
+          ],
+          [
+            93,
+            440
+          ]
+        ],
+        "roc_auc": 0.8857
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.5894,
+        "precision": 0.5803,
+        "recall": 0.6464,
+        "f1": 0.6115,
+        "confusion_matrix": [
+          [
+            1331,
+            1169
+          ],
+          [
+            884,
+            1616
+          ]
+        ],
+        "roc_auc": 0.6418
+      }
+    },
+    {
+      "setting": "EN_2set_plus_Gercek_TR",
+      "train_rows": 66988,
+      "features": 40000,
+      "train_seconds": 47.26,
+      "inference_ms_per_review": 0.5697,
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.9038,
+        "precision": 0.9018,
+        "recall": 0.9069,
+        "f1": 0.9044,
+        "confusion_matrix": [
+          [
+            11130,
+            1228
+          ],
+          [
+            1158,
+            11281
+          ]
+        ],
+        "roc_auc": 0.9663
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.8002,
+        "precision": 0.7817,
+        "recall": 0.833,
+        "f1": 0.8065,
+        "confusion_matrix": [
+          [
+            409,
+            124
+          ],
+          [
+            89,
+            444
+          ]
+        ],
+        "roc_auc": 0.8792
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.89,
+        "precision": 0.8909,
+        "recall": 0.8888,
+        "f1": 0.8899,
+        "confusion_matrix": [
+          [
+            2228,
+            272
+          ],
+          [
+            278,
+            2222
+          ]
+        ],
+        "roc_auc": 0.9508
+      }
+    },
+    {
+      "setting": "Hepsi_2EN_3TR_plus_Artirma",
+      "train_rows": 73540,
+      "features": 40000,
+      "train_seconds": 45.08,
+      "inference_ms_per_review": 0.5513,
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.9041,
+        "precision": 0.9013,
+        "recall": 0.9084,
+        "f1": 0.9048,
+        "confusion_matrix": [
+          [
+            11121,
+            1237
+          ],
+          [
+            1140,
+            11299
+          ]
+        ],
+        "roc_auc": 0.9662
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.7974,
+        "precision": 0.7757,
+        "recall": 0.8368,
+        "f1": 0.8051,
+        "confusion_matrix": [
+          [
+            404,
+            129
+          ],
+          [
+            87,
+            446
+          ]
+        ],
+        "roc_auc": 0.8783
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.8884,
+        "precision": 0.8918,
+        "recall": 0.884,
+        "f1": 0.8879,
+        "confusion_matrix": [
+          [
+            2232,
+            268
+          ],
+          [
+            290,
+            2210
+          ]
+        ],
+        "roc_auc": 0.9506
+      }
+    }
+  ],
+  "length_buckets_en": {
+    "kisa_<=100": {
+      "n": 3094,
+      "accuracy": 0.9066,
+      "precision": 0.9142,
+      "recall": 0.9126,
+      "f1": 0.9134,
+      "confusion_matrix": [
+        [
+          1281,
+          143
+        ],
+        [
+          146,
+          1524
+        ]
+      ],
+      "roc_auc": 0.9665
+    },
+    "orta_101_300": {
+      "n": 16269,
+      "accuracy": 0.9044,
+      "precision": 0.8999,
+      "recall": 0.9076,
+      "f1": 0.9038,
+      "confusion_matrix": [
+        [
+          7413,
+          812
+        ],
+        [
+          743,
+          7301
+        ]
+      ],
+      "roc_auc": 0.9669
+    },
+    "uzun_>300": {
+      "n": 5434,
+      "accuracy": 0.9019,
+      "precision": 0.8977,
+      "recall": 0.9079,
+      "f1": 0.9028,
+      "confusion_matrix": [
+        [
+          2427,
+          282
+        ],
+        [
+          251,
+          2474
+        ]
+      ],
+      "roc_auc": 0.9638
+    }
+  },
+  "length_buckets_tr": {
+    "kisa_<=20": {
+      "n": 1959,
+      "accuracy": 0.879,
+      "precision": 0.8796,
+      "recall": 0.884,
+      "f1": 0.8818,
+      "confusion_matrix": [
+        [
+          838,
+          121
+        ],
+        [
+          116,
+          884
+        ]
+      ],
+      "roc_auc": 0.9464
+    },
+    "orta_21_60": {
+      "n": 2218,
+      "accuracy": 0.9026,
+      "precision": 0.9093,
+      "recall": 0.8945,
+      "f1": 0.9018,
+      "confusion_matrix": [
+        [
+          1010,
+          99
+        ],
+        [
+          117,
+          992
+        ]
+      ],
+      "roc_auc": 0.9549
+    },
+    "uzun_>60": {
+      "n": 823,
+      "accuracy": 0.8724,
+      "precision": 0.8743,
+      "recall": 0.8542,
+      "f1": 0.8642,
+      "confusion_matrix": [
+        [
+          384,
+          48
+        ],
+        [
+          57,
+          334
+        ]
+      ],
+      "roc_auc": 0.9479
+    }
+  },
+  "uncertainty_sweep_val": [
+    {
+      "low": 0.5,
+      "high": 0.5,
+      "coverage": 1.0,
+      "decided_accuracy": 0.9035
+    },
+    {
+      "low": 0.45,
+      "high": 0.55,
+      "coverage": 0.9599,
+      "decided_accuracy": 0.9187
+    },
+    {
+      "low": 0.4,
+      "high": 0.6,
+      "coverage": 0.9167,
+      "decided_accuracy": 0.9318
+    },
+    {
+      "low": 0.35,
+      "high": 0.65,
+      "coverage": 0.8751,
+      "decided_accuracy": 0.9435
+    },
+    {
+      "low": 0.3,
+      "high": 0.7,
+      "coverage": 0.8297,
+      "decided_accuracy": 0.9547
+    },
+    {
+      "low": 0.25,
+      "high": 0.75,
+      "coverage": 0.7766,
+      "decided_accuracy": 0.9642
+    }
+  ],
+  "ambiguous_3star_tr": {
+    "n": 600,
+    "pct_kararsiz_04_06": 17.33,
+    "pct_olumlu_>=06": 39.67,
+    "pct_olumsuz_<=04": 43.0,
+    "mean_prob": 0.4867
+  },
+  "hard_reviews_real": {
+    "en_argo": {
+      "n": 120,
+      "accuracy": 0.8833,
+      "precision": 0.9107,
+      "recall": 0.85,
+      "f1": 0.8793,
+      "confusion_matrix": [
+        [
+          55,
+          5
+        ],
+        [
+          9,
+          51
+        ]
+      ],
+      "roc_auc": 0.9678
+    },
+    "en_dolayli_anlatim": {
+      "n": 120,
+      "accuracy": 0.9583,
+      "precision": 0.9661,
+      "recall": 0.95,
+      "f1": 0.958,
+      "confusion_matrix": [
+        [
+          58,
+          2
+        ],
+        [
+          3,
+          57
+        ]
+      ],
+      "roc_auc": 0.9894
+    },
+    "en_emoji_ve_ifade": {
+      "n": 120,
+      "accuracy": 0.925,
+      "precision": 0.9048,
+      "recall": 0.95,
+      "f1": 0.9268,
+      "confusion_matrix": [
+        [
+          54,
+          6
+        ],
+        [
+          3,
+          57
+        ]
+      ],
+      "roc_auc": 0.9611
+    },
+    "en_karisik_duygu": {
+      "n": 120,
+      "accuracy": 0.8917,
+      "precision": 0.8615,
+      "recall": 0.9333,
+      "f1": 0.896,
+      "confusion_matrix": [
+        [
+          51,
+          9
+        ],
+        [
+          4,
+          56
+        ]
+      ],
+      "roc_auc": 0.9667
+    },
+    "en_olumsuzluk": {
+      "n": 120,
+      "accuracy": 0.8083,
+      "precision": 0.8491,
+      "recall": 0.75,
+      "f1": 0.7965,
+      "confusion_matrix": [
+        [
+          52,
+          8
+        ],
+        [
+          15,
+          45
+        ]
+      ],
+      "roc_auc": 0.9297
+    },
+    "tr_argo": {
+      "n": 120,
+      "accuracy": 0.825,
+      "precision": 0.9756,
+      "recall": 0.6667,
+      "f1": 0.7921,
+      "confusion_matrix": [
+        [
+          59,
+          1
+        ],
+        [
+          20,
+          40
+        ]
+      ],
+      "roc_auc": 0.9708
+    },
+    "tr_dolayli_anlatim": {
+      "n": 19,
+      "accuracy": 0.9474,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "confusion_matrix": [
+        [
+          17,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "roc_auc": 0.9444
+    },
+    "tr_emoji_ve_ifade": {
+      "n": 120,
+      "accuracy": 0.8833,
+      "precision": 0.8485,
+      "recall": 0.9333,
+      "f1": 0.8889,
+      "confusion_matrix": [
+        [
+          50,
+          10
+        ],
+        [
+          4,
+          56
+        ]
+      ],
+      "roc_auc": 0.9258
+    },
+    "tr_karisik_duygu": {
+      "n": 120,
+      "accuracy": 0.9083,
+      "precision": 0.9298,
+      "recall": 0.8833,
+      "f1": 0.906,
+      "confusion_matrix": [
+        [
+          56,
+          4
+        ],
+        [
+          7,
+          53
+        ]
+      ],
+      "roc_auc": 0.9489
+    },
+    "tr_kod_karistirma": {
+      "n": 30,
+      "accuracy": 0.9333,
+      "precision": 0.9048,
+      "recall": 1.0,
+      "f1": 0.95,
+      "confusion_matrix": [
+        [
+          9,
+          2
+        ],
+        [
+          0,
+          19
+        ]
+      ],
+      "roc_auc": 0.9617
+    },
+    "tr_olumsuzluk": {
+      "n": 55,
+      "accuracy": 0.8545,
+      "precision": 0.9394,
+      "recall": 0.8378,
+      "f1": 0.8857,
+      "confusion_matrix": [
+        [
+          16,
+          2
+        ],
+        [
+          6,
+          31
+        ]
+      ],
+      "roc_auc": 0.9339
+    },
+    "tr_yazim_karaktersiz": {
+      "n": 120,
+      "accuracy": 0.925,
+      "precision": 0.9636,
+      "recall": 0.8833,
+      "f1": 0.9217,
+      "confusion_matrix": [
+        [
+          58,
+          2
+        ],
+        [
+          7,
+          53
+        ]
+      ],
+      "roc_auc": 0.9483
+    }
+  },
+  "typo_robustness_f1": {
+    "en": {
+      "pct_0": 0.9048,
+      "pct_5": 0.9035,
+      "pct_10": 0.9024,
+      "pct_20": 0.8975
+    },
+    "tr": {
+      "pct_0": 0.8879,
+      "pct_5": 0.8851,
+      "pct_10": 0.8853,
+      "pct_20": 0.8715,
+      "ascii_no_diacritics": 0.8708
+    }
+  },
+  "top_positive_features": [
+    {
+      "token": "10 10",
+      "weight": 8.878
+    },
+    {
+      "token": "harika",
+      "weight": 6.793
+    },
+    {
+      "token": "great",
+      "weight": 6.588
+    },
+    {
+      "token": "izlenmeli",
+      "weight": 6.292
+    },
+    {
+      "token": "8",
+      "weight": 6.24
+    },
+    {
+      "token": "excellent",
+      "weight": 6.216
+    },
+    {
+      "token": "8 10",
+      "weight": 6.126
+    },
+    {
+      "token": "mükemmel",
+      "weight": 6.039
+    },
+    {
+      "token": "perfect",
+      "weight": 5.706
+    },
+    {
+      "token": "süper",
+      "weight": 5.41
+    },
+    {
+      "token": "muhteşem",
+      "weight": 5.369
+    },
+    {
+      "token": "en iyi",
+      "weight": 5.296
+    },
+    {
+      "token": "wonderful",
+      "weight": 5.156
+    },
+    {
+      "token": "9",
+      "weight": 4.917
+    },
+    {
+      "token": "amazing",
+      "weight": 4.89
+    }
+  ],
+  "top_negative_features": [
+    {
+      "token": "berbat",
+      "weight": -8.992
+    },
+    {
+      "token": "worst",
+      "weight": -8.674
+    },
+    {
+      "token": "4 10",
+      "weight": -8.469
+    },
+    {
+      "token": "bad",
+      "weight": -7.926
+    },
+    {
+      "token": "vasat",
+      "weight": -7.821
+    },
+    {
+      "token": "awful",
+      "weight": -7.672
+    },
+    {
+      "token": "boring",
+      "weight": -7.289
+    },
+    {
+      "token": "3 10",
+      "weight": -7.133
+    },
+    {
+      "token": "the worst",
+      "weight": -7.012
+    },
+    {
+      "token": "beğenmedim",
+      "weight": -6.996
+    },
+    {
+      "token": "en kötü",
+      "weight": -6.906
+    },
+    {
+      "token": "waste",
+      "weight": -6.452
+    },
+    {
+      "token": "poor",
+      "weight": -5.996
+    },
+    {
+      "token": "sıkıcı",
+      "weight": -5.857
+    },
+    {
+      "token": "olmamış",
+      "weight": -5.703
+    }
+  ],
+  "sample_errors_24": [
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.999,
+      "text_len_tokens": 3,
+      "snippet": "gayet mükemmel..:)"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.998,
+      "text_len_tokens": 11,
+      "snippet": "İyi köyü güzel :) bence izlenmesi gereken bi film 10/10"
+    },
+    {
+      "lang": "tr",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.003,
+      "text_len_tokens": 22,
+      "snippet": "Hiç beğenmedim 0-7 yas arası bi film tam ecrinin kafasından . Bok gibi tavsiye etmiyorum paranızı buna vereceğinize enes baturun flimini izleyin."
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.996,
+      "text_len_tokens": 43,
+      "snippet": "İhanetin Kaçınılmaz, Aşkın İse Sadece Belli Bir Süreçten İbaret Olduğunu Kanıtlayan Film, Ötesi Yok, İzleyin..Ve Aynı Zamanda İnsan Irkının Nefsine Yenilme Tutkusu İle Muhteşem Zaafları Gözler Önünde :))Dahice hayata bak"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.996,
+      "text_len_tokens": 12,
+      "snippet": "michael mann filmlerinin en iyilerinden.film çok eğlenceli zekice kurgulanmış çok başarılı"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.994,
+      "text_len_tokens": 15,
+      "snippet": "Mükemmel bir film brie larson mükemmel birisi izlemenizi tavsiye ediyorum Nisan'da çıkacak filmede gitmeyi düşünüyorum"
+    },
+    {
+      "lang": "tr",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.006,
+      "text_len_tokens": 52,
+      "snippet": "Cumali ceber ve oha diyorumun aksine bir tık daha iyi ama bu filmin iyi olduğunu göstermez.Zayıf  senaryo,aktör diyemeyeceğim hiç bir eğitim almamış oyuncular onu da geçtim yönetmen zaten olum bak git ve çılgın dersane 3"
+    },
+    {
+      "lang": "tr",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.007,
+      "text_len_tokens": 58,
+      "snippet": "Acaba niye böyle bir film çektiler? Kimse uyarmadı mı abi bu ne, ne yaptınız siz diye? Vizyona girmeden önce kimse izlemedi mi? Direkt \"abi alın işte film ya aman yaptık oldu koy gitsin\" kafası mı yaşadı ilgililer.. Boşa"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.991,
+      "text_len_tokens": 6,
+      "snippet": "Kusursuz en iyi sahne necati nin"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.989,
+      "text_len_tokens": 18,
+      "snippet": "Çok güzel bir film herkesin izlemesini tavsiye ediyorum umarım bu filim  rekor alır istenen başarıyı  verir emeginize sağlık"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.989,
+      "text_len_tokens": 89,
+      "snippet": "Muhteşem dövüş kareografileriyle,kurgusuyla,akıcılığıyla ve olay örgüsüyle tam anlamıyla sizi içine çekecek bir film.Filmi izlerken her iki tarafıda haklı bulduğunuz bulmadığınız yerler oluyor elbet.Ayrıca diğer marvel f"
+    },
+    {
+      "lang": "tr",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.988,
+      "text_len_tokens": 27,
+      "snippet": "Süper ötesi bir film..Çok ta komik..Bence Edward Norton un en iyi filmi..Bu rol ona çok yakışıyor..Özellikle o 'Bu bir Uzay Mekiği' sahnesine hastayım..."
+    },
+    {
+      "lang": "en",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.011,
+      "text_len_tokens": 220,
+      "snippet": "This was Laurel and Hardy's last silent film for Roach Studios. However, since the public had a real thirst for \"talkies\", this same short was re-made by the team just a few years later with only a few small plot changes"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.987,
+      "text_len_tokens": 409,
+      "snippet": "Mickey Rourke hunts Diane Lane in Elmore Leonard's Killshot It is not like Mickey Rourke ever really disappeared. He has had a steady string of appearances before he burst back on the scene. He was memorable in: Domino, "
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.985,
+      "text_len_tokens": 186,
+      "snippet": "In all honesty, I haven't seen this film for many years, but the few times I have tend to make parts of it stick in my memory, as anyone who has seen it will understand. I first saw it as a child at a YMCA Halloween part"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.985,
+      "text_len_tokens": 62,
+      "snippet": "This is definitely one of the best Kung fu movies in the history of Cinema. The screenplay is really well done (which is not often the case for this type of movies) and you can see that Chuck (in one of his first role)is"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.982,
+      "text_len_tokens": 266,
+      "snippet": "I went to see this 3 nights ago here in Cork, Ireland. It was the world premiere of it, in the tiny cinema in the Triskel Arts Centre as part of the Cork Film Festival.<br /><br />I found \"Strange Fruit\" to be an excelle"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.981,
+      "text_len_tokens": 73,
+      "snippet": "This film has the language, the style and the attitude down ... plus greats rides from Occy (a world champ) and the great Jerry Lopez. John Philbin as Turtle has the surf pidgin down, and the surfing scenes are still the"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.98,
+      "text_len_tokens": 95,
+      "snippet": "I enjoyed the beautiful scenery in this movie the first time I saw it when I was 9 . Dunderklumpen is kind of cute for kiddies in a corny way. It reminded me of HRPUFFINSTUFF on sat mornings, Its Swedish backdrops make i"
+    },
+    {
+      "lang": "en",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.02,
+      "text_len_tokens": 108,
+      "snippet": "Simon Wests pg-13 thriller about a babysitter who gets disturbing prank calls while sitting at a mansion is neither original nor exciting enough to be called a good film. Although there are some elements of suspense, goo"
+    },
+    {
+      "lang": "en",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.022,
+      "text_len_tokens": 363,
+      "snippet": "**SPOILERS AHEAD**<br /><br />It is really unfortunate that a movie so well produced turns out to be<br /><br />such a disappointment. I thought this was full of (silly) clichés and<br /><br />that it basically tried to "
+    },
+    {
+      "lang": "en",
+      "true_label": 1,
+      "pred_label": 0,
+      "prob_pos": 0.022,
+      "text_len_tokens": 145,
+      "snippet": "I can't believe I missed this one. Made in 1970 with a budget that would probably allow you to make one indifferent episode of a TV soap, this is 90 minutes of sustained, sharp as a knife film making. You will find the o"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.976,
+      "text_len_tokens": 82,
+      "snippet": "This movie was pure genius. John Waters is brilliant. It is hilarious and I am not sick of it even after seeing it about 20 times since I bought it a few months ago. The acting is great, although Ricki Lake could have be"
+    },
+    {
+      "lang": "en",
+      "true_label": 0,
+      "pred_label": 1,
+      "prob_pos": 0.976,
+      "text_len_tokens": 296,
+      "snippet": "I have recently found this film on one of my husband's VHS tapes (the blank variety which he uses to record stuff from the telly). The film looks as if it was last shown in the eighties and I don't remember having seen i"
+    }
+  ]
+}

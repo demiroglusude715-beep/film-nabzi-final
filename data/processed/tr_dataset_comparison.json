@@ -1,0 +1,48 @@
+{
+  "candidates": [
+    {
+      "name": "TFLai/turkish_movie_sentiment",
+      "license": "CC0-1.0",
+      "url": "https://huggingface.co/datasets/TFLai/turkish_movie_sentiment",
+      "domain": "Yalnızca film (Beyazperde)",
+      "raw_rows": 83227,
+      "rating_scale": "0,5–5,0 yıldız",
+      "binary_kept_rows": 57300,
+      "ambiguous_dropped_2.5_3.9": 25927,
+      "neg_rows": 13964,
+      "pos_rows": 43336,
+      "decision": "SEÇİLDİ (Ana kaynak)"
+    },
+    {
+      "name": "turkish-nlp-suite/beyazperde-top-300-movie-reviews",
+      "license": "CC-BY-SA-4.0 (Altinok, ACL 2023)",
+      "url": "https://huggingface.co/datasets/turkish-nlp-suite/beyazperde-top-300-movie-reviews",
+      "domain": "Yalnızca film (Beyazperde Top 300)",
+      "raw_rows": 4380,
+      "rating_scale": "0,5–5,0 yıldız",
+      "binary_kept_rows": 3484,
+      "ambiguous_dropped_2.5_3.9": 896,
+      "neg_rows": 203,
+      "pos_rows": 3281,
+      "decision": "SEÇİLDİ (Tekrarlar temizlenerek eklendi)"
+    },
+    {
+      "name": "winvoker/turkish-sentiment-analysis-dataset (HUMIR)",
+      "license": "CC-BY-SA-4.0 (Ucan et al., 2016)",
+      "url": "https://huggingface.co/datasets/winvoker/turkish-sentiment-analysis-dataset",
+      "domain": "Karışık: 53.400 film + 11.600 otel (otelpuan.com)",
+      "raw_rows": 65000,
+      "rating_scale": "İkili (1–2 yıldız vs 4–5 yıldız)",
+      "hotel_keyword_rows": 9919,
+      "strict_movie_only_rows": 42324,
+      "neg_rows": 21312,
+      "pos_rows": 21012,
+      "decision": "SERT FİLTRE İLE SEÇİLDİ (Otel kelimeli satırlar atıldı, film kelimesi şartı kondu)"
+    }
+  ],
+  "overlaps_normalized": {
+    "tflai_vs_bp300": 1210,
+    "tflai_vs_humir": 10333,
+    "bp300_vs_humir": 673
+  }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "check": "Zero data leakage",
+    "ok": true,
+    "detail": "{'en_train_test_overlap': 0, 'en_val_test_overlap': 0, 'tr_train_test_overlap': 0, 'tr_val_test_overlap': 0, 'aug_in_val_or_test': 0, 'rt_imdb_overlap': 0, 'rt_train_test_overlap': 0}"
+  },
+  {
+    "check": "Colab notebook valid",
+    "ok": true,
+    "detail": "101 cells AST+schema OK"
+  },
+  {
+    "check": "PDF report (8-15 pp)",
+    "ok": true,
+    "detail": "10 pages, 859.5 KB"
+  },
+  {
+    "check": "PPTX presentation (10-18 slides)",
+    "ok": true,
+    "detail": "17 slides, 17 with speaker notes"
+  },
+  {
+    "check": "Flutter offline model assets",
+    "ok": true,
+    "detail": "all present"
+  },
+  {
+    "check": "Android release APK",
+    "ok": false,
+    "detail": "not built yet"
+  },
+  {
+    "check": "No hardcoded secrets",
+    "ok": true,
+    "detail": "clean"
+  },
+  {
+    "check": "YouTube offline demo caches",
+    "ok": true,
+    "detail": "4 videos cached"
+  },
+  {
+    "check": "20 defense Q&As",
+    "ok": true,
+    "detail": "20 questions"
+  },
+  {
+    "check": "No stale dataset numbers",
+    "ok": true,
+    "detail": "clean"
+  }
+]

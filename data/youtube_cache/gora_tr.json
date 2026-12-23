@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "source": "youtube-comment-downloader (MIT)",
+  "video_id": "ved3j7XtdVE",
+  "url": "https://www.youtube.com/watch?v=ved3j7XtdVE",
+  "fetched_at_utc": "2026-12-23T11:35:33.760980+00:00",
+  "raw_count": 7,
+  "clean_count": 6,
+  "spam_count": 1,
+  "spam_breakdown": {
+    "reklam_veya_tekrar": 1
+  },
+  "comments": [
+    {
+      "cid": "UgxIGPVaYlGYo2cgy0R4AaABAg",
+      "text": "Sebepsiz yere hesabım kitlendi dizimi izleyemedim sayenizde ve maillerime cevap verilmiyor",
+      "author": "@chortexby",
+      "votes": "18",
+      "published": "2 years ago",
+      "lang": "tr",
+      "sentiment": "",
+      "pos_prob": 0.0,
+      "is_spam": false,
+      "spam_reason": ""
+    },
+    {
+      "cid": "UgxpI2K7ZEwaoBbKB8h4AaABAg",
+      "text": "prime videoda gora yok?",
+      "author": "@thekerimyildiz",
+      "votes": "0",
+      "published": "4 months ago",
+      "lang": "en",
+      "sentiment": "",
+      "pos_prob": 0.0,
+      "is_spam": false,
+      "spam_reason": ""
+    },
+    {
+      "cid": "UgwxKcJMa7B6uOn2qMN4AaABAg",
+      "text": "3:37-3:47 Logarın klasik bir anne gibi konuşmasını seviyorum",
+      "author": "@DwayneJohnny2",
+      "votes": "3",
+      "published": "6 months ago",
+      "lang": "tr",
+      "sentiment": "",
+      "pos_prob": 0.0,
+      "is_spam": false,
+      "spam_reason": ""
+    },
+    {
+      "cid": "Ugy_mSdLBHJWqV7IFkF4AaABAg",
+      "text": "Hani Prime Video da Gora Yok",
+      "author": "@triceps3501",
+      "votes": "0",
+      "published": "4 months ago",
+      "lang": "tr",
+      "sentiment": "",
+      "pos_prob": 0.0,
+      "is_spam": false,
+      "spam_reason": ""
+    },
+    {
+      "cid": "UgzCV3NjD0qZkl0qVVV4AaABAg",
+      "text": "Bruh",
+      "author": "@XXXNEYMAR53",
+      "votes": "8",
+      "published": "2 years ago",
+      "lang": "en",
+      "sentiment": "",
+      "pos_prob": 0.0,
+      "is_spam": false,
+      "spam_reason": ""
+    },
+    {
+      "cid": "UgwxKcJMa7B6uOn2qMN4AaABAg.AXb0W0T63LOAZ-QkioB3XU",
+      "text": "Yemin ediyorum en iyi 2. sahnedir benim için",
+      "author": "@AssassinsCreedBigFanTürkX81ŲØ",
+      "votes": "1",
+      "published": "5 months ago",
+      "lang": "tr",
+      "sentiment": "",
+      "pos_prob": 0.0,
+      "is_spam": false,
+      "spam_reason": ""
+    }
+  ],
+  "title": "G.O.R.A. — Bir Cisim Yaklaşıyor Efendim (Prime Video TR)"
+}

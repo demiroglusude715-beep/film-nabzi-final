@@ -1,0 +1,13 @@
+category,lang,text,expected,note
+ironi,tr,"Harika film, özellikle 2 saat boyunca uyumak isteyenlere birebir.",0,ironi
+ironi,tr,"Oscar ödüllerini boşuna dağıtıyorlar, bu başyapıt varken!",0,ironi
+olumsuzluk,tr,"Hiç fena değil, hatta beklediğimden çok iyiydi.",1,cift_olumsuzluk
+olumsuzluk,tr,"İyi değil, güzel değil, kesinlikle izlemeyin.",0,olumsuzluk
+emoji_ters,tr,Harika film 🤮,0,emoji_tersine_cevirir
+emoji_ters,tr,İlk başta sıkıcı sandım ama sonu efsaneydi 🔥👏,1,karisik_sonu_iyi
+kod_karistirma,mixed,Oyunculuk next level ama ending aşırı weak kalmış.,-1,karisik
+notr,tr,Film 124 dakika sürüyor ve cuma günü vizyona girdi.,-1,duygu_icermeyen
+ironi,en,"Oh brilliant, another two hours of my life I will never get back.",0,irony
+olumsuzluk,en,"Not bad at all, actually really enjoyed the second half.",1,negation
+emoji_ters,en,Amazing masterpiece 😴🤮,0,emoji_flip
+notr,en,The movie was directed in 2019 and runs for 112 minutes.,-1,no_sentiment

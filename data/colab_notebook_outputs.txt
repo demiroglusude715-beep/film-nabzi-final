@@ -1,0 +1,652 @@
+
+=== [MD 000] # Film Nabzı: İki Dilli Film Yorumlarında Duygu Analizi, Metin Uzunluğu Etkisi ve Duygu Nabzı ===
+
+=== [MD 001] ## 0. Ortam Hazırlığı ve Yapılandırma ===
+
+--- [CODE 002] exec=1 | # 0.1 Gerekli kütüphanelerin kurulumu ---
+
+--- [CODE 003] exec=2 | # 0.2 Temel içe aktarmalar, tohumlar ve deney bayrakları ---
+TensorFlow: 2.22.0 | Keras: 3.15.1 | GPU: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+
+--- [CODE 004] exec=3 | # 0.3 Çıktı ve isteğe bağlı Drive yedek dizinleri ---
+Çalışma dizini: /content/film_nabzi_out
+
+=== [MD 005] ## 1. Veri Setlerinin Toplanması ===
+
+=== [MD 006] ### 1.1 Başlangıç veri seti: IMDB Movie Reviews (İngilizce, uzun) ===
+
+--- [CODE 007] exec=4 | from datasets import load_dataset ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+README.md:   0%|          | 0.00/7.81k [00:00<?, ?B/s]
+plain_text/train-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 21.0MB
+plain_text/train-00000-of-00001.parquet: downloading bytes:           |  0.00B
+plain_text/test-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 20.5MB
+plain_text/test-00000-of-00001.parquet: downloading bytes:           |  0.00B
+plain_text/unsupervised-00000-of-00001.p(…): reconstructing file:   0%|          |  0.00B / 42.0MB
+plain_text/unsupervised-00000-of-00001.p(…): downloading bytes:           |  0.00B
+Generating train split:   0%|          | 0/25000 [00:00<?, ? examples/s]
+Generating test split:   0%|          | 0/25000 [00:00<?, ? examples/s]
+Generating unsupervised split:   0%|          | 0/50000 [00:00<?, ? examples/s]
+IMDB toplam: 50000 | eğitim: 25000 | test: 25000
+Sınıf dağılımı: {0: 25000, 1: 25000}
+Eksik değer: 0 | Birebir tekrar: 418
+Eğitim–test çakışması: 123
+<br /> içeren yorum: 29200
+
+=== [MD 008] ### 1.2 Genişletme 1: Rotten Tomatoes (İngilizce, kısa — Pang & Lee, ACL 2005) ===
+
+--- [CODE 009] exec=5 | # Nedeni: IMDB yorumları ortalama ~230 kelimedir; YouTube tarzı kısa İ ---
+README.md:   0%|          | 0.00/7.46k [00:00<?, ?B/s]
+train.parquet: reconstructing file:   0%|          |  0.00B /  699kB
+train.parquet: downloading bytes:           |  0.00B
+validation.parquet: reconstructing file:   0%|          |  0.00B / 90.0kB
+validation.parquet: downloading bytes:           |  0.00B
+test.parquet: reconstructing file:   0%|          |  0.00B / 92.2kB
+test.parquet: downloading bytes:           |  0.00B
+Generating train split:   0%|          | 0/8530 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/1066 [00:00<?, ? examples/s]
+Generating test split:   0%|          | 0/1066 [00:00<?, ? examples/s]
+Rotten Tomatoes toplam: 10662 | bölümler: {'train': 8530, 'validation': 1066, 'test': 1066}
+Sınıf dağılımı: {1: 5331, 0: 5331}
+Ort. kelime: 21.0
+
+=== [MD 010] ### 1.3 Genişletme 2: Beyazperde Türkçe Film Yorumları (`TFLai`, CC0-1.0) ===
+
+--- [CODE 011] exec=6 | tflai_raw = load_dataset("TFLai/turkish_movie_sentiment")["train"].to_ ---
+README.md:   0%|          | 0.00/125 [00:00<?, ?B/s]
+data.csv: reconstructing file:   0%|          |  0.00B / 33.8MB
+data.csv: downloading bytes:           |  0.00B
+Generating train split:   0%|          | 0/83227 [00:00<?, ? examples/s]
+TFLai toplam: 83227 | sütunlar: ['comment', 'film_name', 'point', 'star', 'text']
+Yıldız dağılımı: {0.5: 5150, 1.0: 4917, 1.5: 1464, 2.0: 2433, 2.5: 11433, 3.0: 5499, 3.1: 26, 3.2: 38, 3.5: 8565, 3.7: 55, 3.8: 100, 3.9: 211, 4.0: 19958, 4.5: 6983, 4.6: 522, 5.0: 15873}
+
+=== [MD 012] ### 1.4 Genişletme 3: Beyazperde Top-300 (`turkish-nlp-suite`, CC-BY-SA-4.0, ACL 2023) ===
+
+--- [CODE 013] exec=7 | bp_ds = load_dataset("turkish-nlp-suite/beyazperde-top-300-movie-revie ---
+README.md:   0%|          | 0.00/4.14k [00:00<?, ?B/s]
+train.jsonl:   0%|          | 0.00/1.56M [00:00<?, ?B/s]
+valid.jsonl:   0%|          | 0.00/246k [00:00<?, ?B/s]
+test.jsonl:   0%|          | 0.00/229k [00:00<?, ?B/s]
+Generating train split:   0%|          | 0/3380 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/500 [00:00<?, ? examples/s]
+Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]
+BP300 toplam: 4380
+Yıldız dağılımı: {0.5: 101, 1.0: 39, 1.5: 19, 2.0: 44, 2.5: 210, 3.0: 196, 3.5: 490, 4.0: 1212, 4.5: 818, 5.0: 1251}
+
+=== [MD 014] ### 1.5 Genişletme 4: `winvoker/HUMIR` (CC-BY-SA-4.0, Ucan vd. 2016) ve Otel Yorumu Denetimi ===
+
+--- [CODE 015] exec=8 | # Kritik veri kalitesi kontrolü: HUMIR akademik yayında 53.400 film +  ---
+README.md:   0%|          | 0.00/1.99k [00:00<?, ?B/s]
+train.csv: reconstructing file:   0%|          |  0.00B / 76.1MB
+train.csv: downloading bytes:           |  0.00B
+test.csv:   0%|          | 0.00/8.47M [00:00<?, ?B/s]
+Generating train split:   0%|          | 0/440679 [00:00<?, ? examples/s]
+Generating test split:   0%|          | 0/48965 [00:00<?, ? examples/s]
+HUMIR ham: 65000 | otel kelimeli: 9889 | film şartlı temiz: 42148
+[MARKDOWN] > **HUMIR Denetimi:** 9889 satırda otel sözcüğü yakalandı ve dışlandı; yalnızca film kelimesi içeren ve otel kelimesi içermeyen 42148 satır olumsuz sınıf dengelemesinde kullanılmak üzere alındı.
+
+=== [MD 016] ### 1.6 İroni Veri Setleri (`IronyTR` ve `SemEval-2018 Task 3 / tweet_eval`) ===
+
+--- [CODE 017] exec=9 | irony_tr_raw = load_dataset("mcemilg/IronyTR")["validation"].to_pandas ---
+README.md:   0%|          | 0.00/144 [00:00<?, ?B/s]
+val.csv:   0%|          | 0.00/52.4k [00:00<?, ?B/s]
+Generating validation split:   0%|          | 0/600 [00:00<?, ? examples/s]
+README.md:   0%|          | 0.00/23.9k [00:00<?, ?B/s]
+irony/train-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B /  183kB
+irony/train-00000-of-00001.parquet: downloading bytes:           |  0.00B
+irony/test-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 54.0kB
+irony/test-00000-of-00001.parquet: downloading bytes:           |  0.00B
+irony/validation-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 61.1kB
+irony/validation-00000-of-00001.parquet: downloading bytes:           |  0.00B
+Generating train split:   0%|          | 0/2862 [00:00<?, ? examples/s]
+Generating test split:   0%|          | 0/784 [00:00<?, ? examples/s]
+Generating validation split:   0%|          | 0/955 [00:00<?, ? examples/s]
+IronyTR (TR tweet): 600 {1: 300, 0: 300}
+SemEval-2018 Irony (EN tweet) train/test: 2862 784
+
+=== [MD 018] ### 1.7 Kaynak ve Lisans Özet Tablosu + Ham Yedekleme ===
+
+--- [CODE 019] exec=10 | kaynak_ozet = pd.DataFrame([ ---
+Veri Seti Dil                  Tür  \
+0                           stanfordnlp/imdb  EN          Film (uzun)   
+1  cornell-movie-review-data/rotten_tomatoes  EN          Film (kısa)   
+2              TFLai/turkish_movie_sentiment  TR  Film (0,5–5 yıldız)   
+3       turkish-nlp-suite/beyazperde-top-300  TR  Film (0,5–5 yıldız)   
+4             winvoker/HUMIR (filtreli film)  TR       Film/Otel→Film   
+5                            mcemilg/IronyTR  TR        İroni (tweet)   
+6              cardiffnlp/tweet_eval (irony)  EN        İroni (tweet)   
+
+                           Lisans  Ham Satır  
+0        Akademik (Maas vd. 2011)      50000  
+1  unknown (Pang & Lee, ACL 2005)      10662  
+2                         CC0-1.0      83227  
+3     CC-BY-SA-4.0 (Altinok 2023)       4380  
+4    CC-BY-SA-4.0 (Ucan vd. 2016)      65000  
+5       unknown (Ozturk vd. 2021)        600  
+6      unknown (Van Hee vd. 2018)       3646
+
+=== [MD 020] ## 2. Veri Ön İşleme (Mobil Uygulama ile Birebir Aynı) ===
+
+=== [MD 021] ### 2.1 Türkçedeki `I/ı` ve `İ/i` sorunu ===
+
+--- [CODE 022] exec=11 | TR_UPPER_TO_LOWER = str.maketrans({"İ": "i", "I": "ı", "Ş": "ş", "Ğ":  ---
+Varsayılan .lower() 'IŞIK' -> 'işik' | 'İYİ' -> 'i̇yi̇'
+Türkçe güvenli dönüşüm 'IŞIK' -> 'ışık'
+İngilizce güvenli dönüşüm 'IMDB' -> 'imdb'
+
+=== [MD 023] ### 2.2 Emoji belirteçleri, HTML/URL temizliği ve normalizasyon ===
+
+--- [CODE 024] exec=12 | # Küçük harfli ASCII belirteçler seçildi; böylece Türkçe küçültme 'I'  ---
+
+=== [MD 025] ### 2.3 Hafif ve deterministik dil tespiti (`tr` / `en` / `mixed`) ===
+
+--- [CODE 026] exec=13 | TR_STOP_HINTS = { ---
+Tüm TR/EN ön işleme doğrulamaları geçti.
+
+=== [MD 027] ### 2.4 Türkçe yıldız puanlarını etikete çevirme ve eşik gerekçesi ===
+
+--- [CODE 028] exec=14 | tflai_bin = tflai_raw[(tflai_raw["star"] <= 2.0) | (tflai_raw["star"]  ---
+TFLai ikili: 57300 | dışlanan belirsiz (2,5–3,9): 25927
+BP300 ikili: 3484 | dışlanan belirsiz (2,5–3,9): 896
+Belirsiz 3,0 yıldızlı kontrol kümesi: 600
+
+=== [MD 029] ### 2.5 Tüm kaynakları ortak şemaya alma ve çakışma/tekrar analizi ===
+
+--- [CODE 030] exec=15 | _HTML_F = re.compile(r"<[^>]+>|https?://\S+") ---
+Kaynaklar arası birebir çakışmalar: {'TFLai_vs_BP300': 1210, 'TFLai_vs_HUMIR': 10333, 'BP300_vs_HUMIR': 673, 'IMDB_vs_RottenTomatoes': 0}
+[MARKDOWN] > **Çakışma Bulgusu:** Türkçe kaynaklar arasında ciddi örtüşme var (TFLai↔HUMIR: 10333, TFLai↔BP300: 1210). İngilizcede IMDB↔Rotten Tomatoes çakışması 0. Bölümleme öncesi tüm çakışmalar temizleniyor.
+
+=== [MD 031] ## 3. Sabit Test Kümesi, Sızıntısız Ayrım ve Veri Genişletme ===
+
+--- [CODE 032] exec=16 | # 3.1 IMDB, Rotten Tomatoes ve Türkçe kaynakların sızıntısız ayrımı ---
+Sızıntı kontrolleri: TÜMÜ SIFIR (0 çakışma).
+
+=== [MD 033] ### 3.2 `Helsinki-NLP/opus-mt-tc-big-en-tr` (CC-BY-4.0) ile yalnızca eğitim çevirisi + kalite kontrol ===
+
+--- [CODE 034] exec=17 | import torch ---
+config.json:   0%|          | 0.00/1.14k [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/337 [00:00<?, ?B/s]
+source.spm: reconstructing file:   0%|          |  0.00B /  797kB
+source.spm: downloading bytes:           |  0.00B
+target.spm: reconstructing file:   0%|          |  0.00B /  833kB
+target.spm: downloading bytes:           |  0.00B
+vocab.json:   0%|          | 0.00/1.50M [00:00<?, ?B/s]
+special_tokens_map.json:   0%|          | 0.00/65.0 [00:00<?, ?B/s]
+pytorch_model.bin: reconstructing file:   0%|          |  0.00B /  470MB
+pytorch_model.bin: downloading bytes:           |  0.00B
+Loading weights:   0%|          | 0/257 [00:00<?, ?it/s]
+model.safetensors: reconstructing file:   0%|          |  0.00B /  470MB
+model.safetensors: downloading bytes:           |  0.00B
+generation_config.json:   0%|          | 0.00/301 [00:00<?, ?B/s]
+[transformers] Both `max_new_tokens` (=180) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=180) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=180) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=180) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=180) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=180) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more inf
+... [truncated, len=24910]
+OPUS-MT çeviri tamamlandı: 6000 satır (118.4 sn)
+label                                        en_orijinal  \
+0      1  winchester 73 was the film that moved mann fro...   
+1      1  i absolutely loved this film ! i do not at all...   
+2      0  this film has got several key flaws the first ...   
+3      0  patricia hunter oh professor do you also make ...   
+4      1  the notorious bettie page 2006 1 2 gretchen mo...   
+5      0  i was raised watching the original batman anim...   
+6      1  ya know when one looks at this brian depalma f...   
+7      0  this has to be by far the absolute worst movie...   
+
+                                           tr_ceviri  
+0  Winchester 73, adamı b filmlerinden büyük lig ...  
+1  Bu filmi kesinlikle sevdim ! Ben hiç bu konuda...  
+2  Bu film, ilk ve en önemli olan iyi bir arsanın...  
+3  patricia avcı oh profesör ayrıca tabut toplama...  
+4  Kötü şöhretli bettie sayfası 2006 1 2 gretchen...  
+5  Ben orijinal Batman animasyon serisi izlerken ...  
+6  ya da bu brian depalma filmine bugün baktığımd...  
+7  Bu, Michael Madsen'in içinde olduğunu gördüğüm...
+
+=== [MD 035] ### 3.3 Yalnızca eğitim verisine uygulanan artırma (yazım hatası, TR karaktersiz, YouTube tarzı) ===
+
+--- [CODE 036] exec=18 | def inject_typos(text: str, rate: float = 0.08, seed_rng=None) -> str: ---
+Yalnızca eğitim artırma: 6518 | dağılım: {'aug_typo': 4000, 'aug_diacritics_strip': 2500, 'synthetic_template': 18}
+
+=== [MD 037] ### 3.4 Başlangıç ve genişletilmiş veri boyutları tablosu ===
+
+--- [CODE 038] exec=19 | full_train_all = pd.concat([en_train, en_rt_train, imdb_opus_tr, tr_tr ---
+Bölüm  Satır
+0               Başlangıç EN Eğitim (IMDB)  21061
+1           2. EN Eğitim (Rotten Tomatoes)   8527
+2               Çeviri Eğitim (OPUS-MT TR)   6000
+3     Gerçek TR Eğitim (TFLai+BP300+HUMIR)  37400
+4                    Yalnız Eğitim Artırma   6518
+5              TOPLAM GENİŞLETİLMİŞ EĞİTİM  79506
+6             Kilitli Test: IMDB (Uzun EN)  24797
+7  Kilitli Test: Rotten Tomatoes (Kısa EN)   1066
+8     Kilitli Test: Beyazperde (Gerçek TR)   5000
+
+=== [MD 039] ## 4. Keşifsel Veri Analizi (EDA) ===
+
+=== [MD 040] ### 4.1 Kaynaklara göre sınıf dağılımı ===
+
+--- [CODE 041] exec=20 | fig, ax = plt.subplots(figsize=(10.5, 4.0)) ---
+[IMAGE/PNG #1 len=167853]
+<Figure size 1470x560 with 1 Axes>
+
+=== [MD 042] ### 4.2 Diller ve kaynaklar arası metin uzunluğu karşılaştırması ===
+
+--- [CODE 043] exec=21 | len_stats = [] ---
+Kaynak      n   Ort.  Medyan    P90  Maks  \
+0        IMDB (EN test)  24797  230.0   174.0  446.0  2253   
+1   Rotten T. (EN test)   1066   19.1    18.5   31.0    47   
+2  Beyazperde (TR test)   5000   41.1    25.0   83.0   946   
+
+   max_len=200 Kesilme %  
+0                   40.8  
+1                    0.0  
+2                    2.0
+[IMAGE/PNG #2 len=67093]
+<Figure size 1400x532 with 1 Axes>
+
+=== [MD 044] ### 4.3 Dil tespit fonksiyonunun doğruluğu testi ===
+
+--- [CODE 045] exec=22 | en_chk = pd.concat([en_test.sample(250, random_state=SEED), en_rt_test ---
+Dil tespit doğruluğu -> EN: %99.8 | TR: %99.0
+[MARKDOWN] > **Dil Tespiti:** Basit deterministik dil tespitçi 500 EN örnekte %99.8, 500 TR örnekte %99.0 doğruluk verdi; kalanlar çoğunlukla yabancı isim/terim içeren 'mixed' etiketli yorumlardır.
+
+=== [MD 046] ### 4.4 İşlenmiş verilerden örnekler ===
+
+--- [CODE 047] exec=23 | display(pd.concat([en_train.head(2), en_rt_train.head(2), tr_train.hea ---
+lang            source               method  label  \
+0   en              imdb             original      0   
+1   en              imdb             original      0   
+0   en   rotten_tomatoes             original      1   
+1   en   rotten_tomatoes             original      1   
+0   tr  tflai_beyazperde             original      0   
+1   tr  tflai_beyazperde             original      1   
+0   tr   imdb_opus_mt_tr  machine_translation      1   
+1   tr   imdb_opus_mt_tr  machine_translation      1   
+
+                                          clean_text  
+0  woody harrelson and wesley snipes team up as h...  
+1  any film which begins with a cowhand shagging ...  
+0  the rock is destined to be the 21st centurys n...  
+1  the gorgeously elaborate continuation of the l...  
+0  sevimli hümanist güzel bir film ama gerçekçili...  
+1  filmin senaryosunu kötüleyenler piyasadaki sen...  
+0  winchester 73 adamı b filmlerinden büyük lig k...  
+1  bu filmi kesinlikle sevdim ! ben hiç bu konuda...
+
+=== [MD 048] ## 5. İşlenmiş Verilerin Kaydedilmesi ===
+
+--- [CODE 049] exec=24 | for fn, df in [ ---
+Tüm işlenmiş bölümler kaydedildi: /content/film_nabzi_out/processed
+
+=== [MD 050] ## 6. Tokenizasyon: Kelime Sözlüğü ve Alt-Kelime (WordPiece) Karşılaştırması ===
+
+--- [CODE 051] exec=25 | # 6.1 Ortak kelime sözlüğü (uygulama için birincil, Python & Dart bire ---
+Kelime sözlüğü=30000 | OOV -> IMDB: %3.58 | RT: %5.29 | TR: %14.89
+WordPiece (16k) TR [UNK] oranı: %0.0 (kelime sözlüğünde %14.89)
+[MARKDOWN] > **Tokenizasyon Yorumu:** Eklemeli yapı nedeniyle Türkçe testte kelime sözlüğü %14.89 OOV üretirken WordPiece (16k) [UNK] oranını %0.0 seviyesine indirdi. Mobil uygulamada Dart paritesinin sıfır riskli ve çok hızlı olması için ana dışa aktarımda kelime sözlüğünü (`vocab.json`) kullanıyorum.
+
+=== [MD 052] ## 7. Deney Düzeni, Veri Genişletme Etkisi ve Eşit-Boyut Kontrol Deneyi ===
+
+--- [CODE 053] exec=26 | # 7.1 Model fabrikası ve ortak eğitim/değerlendirme yardımcıları ---
+
+=== [MD 054] ### 7.2 Kısa kıyas: TF-IDF (1–2 gram, 40k) + Lojistik Regresyon ===
+
+--- [CODE 055] exec=27 | t0 = time.perf_counter() ---
+TF-IDF+LR: 0.9038 0.809 0.8913
+
+=== [MD 056] ### 7.3 D1 → D5 Veri Genişletme Deneyleri (aynı tek yönlü LSTM) ===
+
+--- [CODE 057] exec=28 | m_d1, i_d1, *_ = run_exp("D1_Yalnizca_IMDB", en_train) ---
+[D1_Yalnizca_IMDB] IMDB=0.8395 | RT=0.7364 | TR=0.4225 | 14.0s
+[D2_IMDB_plus_RT] IMDB=0.8462 | RT=0.7760 | TR=0.3808 | 13.0s
+[D3_EN_plus_OPUS_Ceviri] IMDB=0.8467 | RT=0.7873 | TR=0.7558 | 15.17s
+[D4_EN_plus_Gercek_TR] IMDB=0.8544 | RT=0.7920 | TR=0.8829 | 25.18s
+[D5_Hepsi_LSTM] IMDB=0.8482 | RT=0.7805 | TR=0.8756 | 29.3s
+[MARKDOWN] > **D1 vs D5:** IMDB F1: 0.840 → 0.848 | RT Kısa EN F1: 0.736 → 0.780 | TR F1: 0.422 → 0.876.
+
+=== [MD 058] ### 7.4 Kontrol Deneyi (D_KONTROL): Aynı boyutta (`len(en_train)`) genişletilmiş veri ===
+
+--- [CODE 059] exec=29 | n_ctrl = len(en_train) ---
+[D_KONTROL_AyniBoyut] IMDB=0.8265 | RT=0.7666 | TR=0.8599 | 10.23s
+[MARKDOWN] > **Kontrol Deneyi:** Toplam eğitim satırı D1 ile aynı (21061) olmasına rağmen TR F1 0.422 → 0.860 oldu. Bu, Türkçe sıçramasının boyut artışından değil dil çeşitliliğinden kaynaklandığını doğrular.
+
+=== [MD 060] ### 7.5 Veri genişletme karşılaştırma tablosu ve grafiği ===
+
+--- [CODE 061] exec=30 | exp_keys = ["D1_Yalnizca_IMDB", "D2_IMDB_plus_RT", "D3_EN_plus_OPUS_Ce ---
+Deney  Eğitim n  IMDB F1  RT Kısa EN F1   TR F1  Süre (sn)
+0        D1_Yalnizca_IMDB     21061   0.8395         0.7364  0.4225      14.00
+1         D2_IMDB_plus_RT     29588   0.8462         0.7760  0.3808      13.00
+2  D3_EN_plus_OPUS_Ceviri     35588   0.8467         0.7873  0.7558      15.17
+3    D4_EN_plus_Gercek_TR     66988   0.8544         0.7920  0.8829      25.18
+4           D5_Hepsi_LSTM     79506   0.8482         0.7805  0.8756      29.30
+5     D_KONTROL_AyniBoyut     21061   0.8265         0.7666  0.8599      10.23
+[IMAGE/PNG #3 len=70829]
+<Figure size 1540x588 with 1 Axes>
+
+=== [MD 062] ## 8. Model Karşılaştırması: LSTM, BiLSTM, GRU, 1D-CNN ve XLM-RoBERTa ===
+
+--- [CODE 063] exec=31 | # 8.1 BiLSTM, GRU, 1D-CNN ve Nabız Eğitimli LSTM ---
+[BiLSTM_hepsi] IMDB=0.8377 | RT=0.7606 | TR=0.8780 | 48.31s
+[GRU_hepsi] IMDB=0.8272 | RT=0.7749 | TR=0.8758 | 29.25s
+[CNN1D_hepsi] IMDB=0.8482 | RT=0.7899 | TR=0.8820 | 14.74s
+[LSTM_nabiz_egitimli] IMDB=0.8204 | RT=0.7596 | TR=0.8765 | 29.77s
+[MARKDOWN] > **Rastgele Kesme Etkisi:** Duygu nabzı için %25 rastgele önek kesme eklendiğinde normal test F1 -> IMDB: 0.8482 → 0.8204, RT: 0.7805 → 0.7596, TR: 0.8756 → 0.8765.
+
+--- [CODE 064] exec=32 | # 8.2 Çok Dilli Transformer İnce Ayarı: XLM-RoBERTa-base (MIT) ---
+config.json:   0%|          | 0.00/615 [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/25.0 [00:00<?, ?B/s]
+sentencepiece.bpe.model:   0%|          | 0.00/5.07M [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/9.10M [00:00<?, ?B/s]
+model.safetensors: reconstructing file:   0%|          |  0.00B / 1.12GB
+model.safetensors: downloading bytes:           |  0.00B
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+[XLM-RoBERTa] 0.9123 0.8499 0.8982
+
+=== [MD 065] ## 9. Metin Uzunluğunun Etkisi (Zorunlu Deney) ===
+
+=== [MD 066] ### 9.1 Yorumun kendi uzunluğu (kısa / orta / uzun: LSTM vs XLM-RoBERTa) ===
+
+--- [CODE 067] exec=33 | def bucket_cmp(df_s, p_l, p_x, lang): ---
+Kaynak          Grup      n  LSTM F1  XLM-R F1
+0        IMDB EN    kisa_<=100   3094   0.8865    0.9369
+1        IMDB EN  orta_101_300  16269   0.8645    0.9270
+2        IMDB EN     uzun_>300   5434   0.7771    0.8537
+3  TR Beyazperde     kisa_<=20   1972   0.8691    0.8932
+4  TR Beyazperde    orta_21_60   2203   0.8908    0.9063
+5  TR Beyazperde      uzun_>60    825   0.8503    0.8886
+
+=== [MD 068] ### 9.2 `max_len` sınır deneyleri (50, 100, 200, 300, 500 — 3 tohum) ===
+
+--- [CODE 069] exec=34 | len_a = [] ---
+[len_50_s42] IMDB=0.7634 | RT=0.7663 | TR=0.8718 | 18.16s
+[len_50_s123] IMDB=0.7400 | RT=0.7630 | TR=0.8665 | 17.84s
+[len_50_s2024] IMDB=0.7577 | RT=0.7657 | TR=0.8682 | 18.53s
+[len_100_s42] IMDB=0.8124 | RT=0.7709 | TR=0.8780 | 22.1s
+[len_100_s123] IMDB=0.8078 | RT=0.7685 | TR=0.8756 | 21.92s
+[len_100_s2024] IMDB=0.8089 | RT=0.7799 | TR=0.8782 | 21.89s
+[len_200_s42] IMDB=0.8342 | RT=0.7662 | TR=0.8789 | 29.76s
+[len_200_s123] IMDB=0.8479 | RT=0.7818 | TR=0.8821 | 29.77s
+[len_200_s2024] IMDB=0.8451 | RT=0.7758 | TR=0.8791 | 39.11s
+[len_300_s42] IMDB=0.8618 | RT=0.7791 | TR=0.8849 | 37.85s
+[len_300_s123] IMDB=0.8422 | RT=0.7715 | TR=0.8750 | 37.57s
+[len_300_s2024] IMDB=0.8620 | RT=0.7783 | TR=0.8771 | 49.55s
+[len_500_s42] IMDB=0.8596 | RT=0.7594 | TR=0.8791 | 52.03s
+[len_500_s123] IMDB=0.8619 | RT=0.7751 | TR=0.8759 | 51.74s
+[len_500_s2024] IMDB=0.8741 | RT=0.7616 | TR=0.8760 | 68.4s
+max_len  en_trunc_pct  tr_trunc_pct  en_f1_mean  en_f1_std  rt_f1_mean  \
+0       50          97.8          21.9      0.7537     0.0100      0.7650   
+1      100          88.3           7.1      0.8097     0.0020      0.7731   
+2      200          41.9           2.1      0.8424     0.0059      0.7746   
+3      300          23.1           1.1      0.8553     0.0093      0.7763   
+4      500           8.2           0.4      0.8652     0.0064      0.7654   
+
+   tr_f1_mean  tr_f1_std  train_sec_mean  
+0      0.8688     0.0022            18.2  
+1      0.8773     0.0012            22.0  
+2      0.8800     0.0015            32.9  
+3      0.8790     0.0043            41.7  
+4      0.8770     0.0015            57.4
+[IMAGE/PNG #4 len=87653]
+<Figure size 1330x560 with 1 Axes>
+
+=== [MD 070] ### 9.3 Kesme yönü: uzun yorumun başı (`post`) mı, sonu (`pre`) mı? ===
+
+--- [CODE 071] exec=35 | len_c = [] ---
+[trunc_100_post] IMDB=0.8124 | RT=0.7709 | TR=0.8780 | 21.99s
+[trunc_100_pre] IMDB=0.8262 | RT=0.7703 | TR=0.8719 | 23.31s
+[trunc_200_post] IMDB=0.8516 | RT=0.7742 | TR=0.8787 | 30.59s
+[trunc_200_pre] IMDB=0.8353 | RT=0.7542 | TR=0.8740 | 29.96s
+max_len truncation  imdb_f1   rt_f1   tr_f1
+0      100       post   0.8124  0.7709  0.8780
+1      100        pre   0.8262  0.7703  0.8719
+2      200       post   0.8516  0.7742  0.8787
+3      200        pre   0.8353  0.7542  0.8740
+
+=== [MD 072] ## 10. Özgün Katkılar: Duygu Nabzı, Erken Karar, Türkçe Öğrenme Eğrisi ve Yazım Hatası ===
+
+=== [MD 073] ### 10.1 Duygu Nabzı (kelime kelime olasılık akışı) ===
+
+--- [CODE 074] exec=36 | def compute_pulse(model, text, lang="auto", max_len=MAX_LEN_DEFAULT): ---
+[IMAGE/PNG #5 len=99529]
+<Figure size 1400x504 with 1 Axes>
+
+=== [MD 075] ### 10.2 Erken Karar Deneyi (kararın sabitlendiği kelime) ===
+
+--- [CODE 076] exec=37 | def early_stats(df_s, lang, n_samp=200): ---
+n  median_stab_word  mean_stab_word  median_stab_ratio  \
+tr       200.0               3.0            7.42              0.143   
+en_imdb  200.0              13.5           16.36              0.350   
+en_rt    200.0               5.5            8.33              0.333   
+
+         pos_median  neg_median  
+tr              2.0         3.5  
+en_imdb        14.0        13.0  
+en_rt           5.0         6.0
+
+=== [MD 077] ### 10.3 Türkçe öğrenme eğrisi (EN + 0 / 500 / 1.000 / 5.000 / 10.000 gerçek TR) ===
+
+--- [CODE 078] exec=38 | steps = [0, 500, 2000] if FAST_DEBUG else [0, 500, 1000, 5000, 10000] ---
+[tr_curve_0] IMDB=0.8093 | RT=0.7673 | TR=0.4545 | 13.28s
+[tr_curve_500] IMDB=0.8150 | RT=0.7689 | TR=0.7789 | 13.4s
+[tr_curve_1000] IMDB=0.8407 | RT=0.7853 | TR=0.8011 | 17.38s
+[tr_curve_5000] IMDB=0.8407 | RT=0.7660 | TR=0.8364 | 19.35s
+[tr_curve_10000] IMDB=0.8424 | RT=0.7804 | TR=0.8543 | 16.74s
+tr_train_n  lstm_tr_f1  lstm_tr_acc
+0           0      0.4545       0.5468
+1         500      0.7789       0.7698
+2        1000      0.8011       0.8120
+3        5000      0.8364       0.8434
+4       10000      0.8543       0.8604
+[IMAGE/PNG #6 len=72529]
+<Figure size 1232x532 with 1 Axes>
+
+=== [MD 079] ### 10.4 Yazım hatasına (%0, %5, %10, %20) ve Türkçe karaktersiz metne dayanıklılık ===
+
+--- [CODE 080] exec=39 | typo_res = {"en_imdb": {}, "tr": {}} ---
+en_imdb      tr
+pct_0                 0.8482  0.8756
+pct_5                 0.8466  0.8767
+pct_10                0.8458  0.8751
+pct_20                0.8436  0.8642
+ascii_no_diacritics      NaN  0.8603
+[IMAGE/PNG #7 len=81685]
+<Figure size 1232x518 with 1 Axes>
+
+=== [MD 081] ## 11. Overfitting, Kararsız Eşiği, İroni Başlığı, Zor Yorumlar ve Hata Analizi ===
+
+=== [MD 082] ### 11.1 Öğrenme eğrileri (LSTM vs BiLSTM vs GRU) ve Karışıklık Matrisleri ===
+
+--- [CODE 083] exec=40 | fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.0)) ---
+[IMAGE/PNG #8 len=211433]
+<Figure size 1610x560 with 2 Axes>
+[IMAGE/PNG #9 len=56865]
+<Figure size 1232x504 with 2 Axes>
+
+=== [MD 084] ### 11.2 Doğrulama kümesiyle 'kararsız' eşiği ve 3,0 yıldızlı gerçek yorumlar ===
+
+--- [CODE 085] exec=42 | p_va = np.concatenate([ ---
+low  high  coverage  decided_acc
+0  0.50  0.50    1.0000       0.8759
+1  0.45  0.55    0.9692       0.8873
+2  0.40  0.60    0.9385       0.8982
+3  0.35  0.65    0.9112       0.9069
+4  0.30  0.70    0.8801       0.9164
+5  0.25  0.75    0.8438       0.9252
+3,0 yıldız TR (elenen boş=3): {'n': 597, 'pct_kararsiz_04_06': 11.39, 'pct_olumlu_>=06': 45.23, 'pct_olumsuz_<=04': 43.38}
+
+=== [MD 086] ### 11.3 Yardımcı ironi çıktısı deneyi (multi-task auxiliary head) ===
+
+--- [CODE 087] exec=43 | non_empty_tr = full_train_all["clean_text"].str.strip().str.len() > 0 ---
+Yardımcı ironi -> TR duygu F1: 0.8559 | SemEval EN ironi F1: 0.3866 | IronyTR TR ironi F1: 0.3256
+
+=== [MD 088] ### 11.4 En emin 25 gerçek hata ve gerçek zor yorumlar testi ===
+
+--- [CODE 089] exec=44 | RULES_TR = { ---
+/tmp/ipykernel_681/2066037371.py:15: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  m = df_s[df_s["text"].str.contains(pat, regex=True)]
+lang  true  pred  prob_pos  len_tokens  \
+0   tr     1     0     0.003          58   
+1   tr     0     1     0.995          45   
+2   tr     0     1     0.995          12   
+3   tr     0     1     0.993          43   
+4   tr     0     1     0.993          49   
+5   tr     1     0     0.007          33   
+6   tr     0     1     0.993          11   
+7   tr     1     0     0.009          16   
+8   tr     1     0     0.010          71   
+9   tr     0     1     0.990          84   
+
+                                             snippet  
+0  Acaba niye böyle bir film çektiler? Kimse uyar...  
+1  İzlenilmesi gereken filmlerdendir kendileri. F...  
+2  michael mann filmlerinin en iyilerinden.film ç...  
+3  Açıkçası Zac Efron'u o kadar beğenmezdim, ama ...  
+4  Turk sinemasında bunu görmeyi gerçekten çok is...  
+5  Filmi izledim ve ana konu güzel ama seneryo ço...  
+6  İyi köyü güzel :) bence izlenmesi gereken bi f...  
+7  Hayatımda gördüğüm en saçma sapan filmdi. Film...  
+8  Hayatımda izlediğim en sikimsonik filmdi berba...  
+9  film serideki diğer ilk 2 filme oranla daha fa...
+
+=== [MD 090] ### 11.5 Model hangi kelimelere bakıyor? (Tek kelime çıkarma / occlusion vurgusu) ===
+
+--- [CODE 091] exec=45 | def highlight_words(text, lang="auto"): ---
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+
+=== [MD 092] ## 12. TFLite (LiteRT) Dışa Aktarma, Uygulama Paritesi ve YouTube Testi ===
+
+--- [CODE 093] exec=46 | # 12.1 FP32, FP16 ve Dynamic 8-bit TFLite dönüşümü ve karşılaştırması ---
+mobile_keras (LastValidStep) vs mask_zero Keras maks fark: 0.00000027
+WARNING:absl:Please consider providing the trackable_obj argument in the from_concrete_functions. Providing without the trackable_obj argument is deprecated and it will use the deprecated conversion path.
+/usr/local/lib/python3.13/dist-packages/tensorflow/lite/python/interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+WARNING:absl:Please consider providing the trackable_obj argument in the from_concrete_functions. Providing without the trackable_obj argument is deprecated and it will use the deprecated conversion path.
+/usr/local/lib/python3.13/dist-packages/tensorflow/lite/python/interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+WARNING:absl:Please consider providing the trackable_obj argument in the from_concrete_functions. Providing without the trackable_obj argument is deprecated and it will use the deprecated conversion path.
+/usr/local/lib/python3.13/dist-packages/tensorflow/lite/python/interpreter.py:468: Us
+... [truncated, len=1815]
+file  size_kb size_mb  \
+fp32        film_nabzi_lstm_fp32.tflite  15711.2   15.34   
+fp16        film_nabzi_lstm_fp16.tflite   8115.7    7.93   
+dynamic  film_nabzi_lstm_dynamic.tflite   4325.1    4.22   
+
+        latency_ms_per_review max_abs_diff_vs_keras sample300_accuracy  \
+fp32                    3.107               0.00012               0.86   
+fp16                    3.246               0.00262               0.86   
+dynamic                 1.269               0.01063               0.86   
+
+        sample300_f1  
+fp32          0.8552  
+fp16          0.8552  
+dynamic       0.8552
+
+=== [MD 094] ### 12.2 Uygulama sözlüğü, ayar dosyası ve 25 yorumluk parite testi ===
+
+--- [CODE 095] exec=47 | (UYG_DIR / "vocab.json").write_text(json.dumps(vocab, ensure_ascii=Fal ---
+/usr/local/lib/python3.13/dist-packages/tensorflow/lite/python/interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+text   lang  \
+0            IŞIK harika ama senaryo hiç iyi değil 👍     tr   
+1                    İYİ film değildi, zaman kaybı 😡     tr   
+2                                      Harika film 🤮     tr   
+3                  Hiç fena değilmiş baya beğendim 🔥     tr   
+4                           Film 124 dakika sürüyor.     tr   
+5       İlk başta sıkıcı sandım ama sonu efsaneydi 👏     tr   
+6                  Çok kötü bir yapım, uyuyakaldım 😴     tr   
+7                          cok guzel film kacirmayin     tr   
+8             Oyunculuk next level ama ending zayıf.  mixed   
+9  I loved this movie on IMDB, absolute masterpiece!     en   
+
+                                          clean_text  keras_prob  tflite_prob  
+0  ışık harika ama senaryo hiç iyi değil emoji_th...     0.92129      0.92178  
+1           iyi film değildi zaman kaybı emoji_angry     0.09124      0.09162  
+2                            harika film emoji_vomit     0.88013      0.88025  
+3         hiç fena değilmiş baya beğendim emoji_fire     0.87777      0.87757  
+4                            film 124 dakika sürüyor     0.39119      0.39125  
+5  ilk başta sıkıcı sandım ama sonu efsaneydi emo...     0.26923      0.26995  
+6         çok kötü bir yapım uyuyakaldım emoji_sleep     0.17898      0.17898  
+7                          cok guzel film kacirmayin     0.88462      0.88482  
+8              oyunculuk next level ama ending zayıf     0.18979      0.19090  
+9  i loved this movie on imdb absolute masterpiece !  ...
+
+=== [MD 096] ### 12.3 YouTube anahtarsız yorum analizi denemesi (MIT lisansı — akademik prototip) ===
+
+--- [CODE 097] exec=48 | try: ---
+Inception fragmanı -> 30 yorum | olumlu(>=0,6): 8 | kararsız: 14 | olumsuz(<=0,4): 8
+
+=== [MD 098] ## 13. Genel Sonuçlar, Master Tablo ve Paket İndirme ===
+
+--- [CODE 099] exec=49 | master_rows = [{ ---
+Model / Deney  Eğitim n  Param/Özellik  Süre (sn)  ms/yorum  \
+11        XLM-RoBERTa-base     20000      278045186     357.34    1.9210   
+0              TF-IDF + LR     79506          40000      32.93    0.3521   
+4     D4_EN_plus_Gercek_TR     66988        3889473      25.18    0.0838   
+9              CNN1D_hepsi     79506        3901633      14.74    0.0937   
+7             BiLSTM_hepsi     79506        3938945      48.31    0.1011   
+10     LSTM_nabiz_egitimli     79506        3889473      29.77    0.0844   
+8                GRU_hepsi     79506        3877313      29.25    0.0838   
+5            D5_Hepsi_LSTM     79506        3889473      29.30    0.0834   
+6      D_KONTROL_AyniBoyut     21061        3889473      10.23    0.0837   
+3   D3_EN_plus_OPUS_Ceviri     35588        3889473      15.17    0.0836   
+1         D1_Yalnizca_IMDB     21061        3889473      14.00    0.0821   
+2          D2_IMDB_plus_RT     29588        3889473      13.00    0.0831   
+
+    IMDB EN F1  RT Kısa EN F1   TR F1  
+11      0.9123         0.8499  0.8982  
+0       0.9038         0.8090  0.8913  
+4       0.8544         0.7920  0.8829  
+9       0.8482         0.7899  0.8820  
+7       0.8377         0.7606  0.8780  
+10      0.8204         0.7596  0.8765  
+8       0.8272         0.7749  0.8758  
+5       0.8482         0.7805  0.8756  
+6       0.8265         0.7666  0.8599  
+3       0.8467         0.7873  0.7558  
+1       0.8395         0.7364  0.4225  
+2       0.8462         0.7760  0.3808
+TAMAMLANDI! Paket: film_nabzi_results.zip (27.74 MB)
+<IPython.core.display.Javascript object>
+<IPython.core.display.Javascript object>
+
+=== [MD 100] ### Kaynakça ===

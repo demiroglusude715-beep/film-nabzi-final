@@ -1,0 +1,1974 @@
+{
+  "meta": {
+    "student": "Sude Demiroğlu",
+    "student_no": "243303024",
+    "seed": 42,
+    "fast_debug": false,
+    "generated_at": "2026-12-23T12:14:30.556154+00:00"
+  },
+  "overlaps": {
+    "TFLai_vs_BP300": 1210,
+    "TFLai_vs_HUMIR": 10333,
+    "BP300_vs_HUMIR": 673,
+    "IMDB_vs_RottenTomatoes": 0
+  },
+  "oov_pct": {
+    "imdb_en": 3.58,
+    "rt_en": 5.29,
+    "tr": 14.89,
+    "wordpiece_16k_tr_unk": 0.0
+  },
+  "tfidf_lr": {
+    "name": "TF-IDF + LR",
+    "arch": "linear",
+    "train_rows": 79506,
+    "params": 40000,
+    "train_seconds": 32.93,
+    "inference_ms_per_review": 0.3521,
+    "en_test": {
+      "n": 24797,
+      "accuracy": 0.9032,
+      "precision": 0.901,
+      "recall": 0.9067,
+      "f1": 0.9038,
+      "confusion_matrix": [
+        [
+          11119,
+          1239
+        ],
+        [
+          1161,
+          11278
+        ]
+      ],
+      "roc_auc": 0.9657
+    },
+    "en_rt_test": {
+      "n": 1066,
+      "accuracy": 0.8011,
+      "precision": 0.7782,
+      "recall": 0.8424,
+      "f1": 0.809,
+      "confusion_matrix": [
+        [
+          405,
+          128
+        ],
+        [
+          84,
+          449
+        ]
+      ],
+      "roc_auc": 0.8782
+    },
+    "tr_test": {
+      "n": 5000,
+      "accuracy": 0.8916,
+      "precision": 0.8938,
+      "recall": 0.8888,
+      "f1": 0.8913,
+      "confusion_matrix": [
+        [
+          2236,
+          264
+        ],
+        [
+          278,
+          2222
+        ]
+      ],
+      "roc_auc": 0.9501
+    }
+  },
+  "expansion_ablation": [
+    {
+      "name": "D1_Yalnizca_IMDB",
+      "arch": "lstm",
+      "train_rows": 21061,
+      "max_len": 200,
+      "truncation": "post",
+      "params": 3889473,
+      "epochs_ran": 3,
+      "train_seconds": 14.0,
+      "inference_ms_per_review": 0.0821,
+      "history": {
+        "accuracy": [
+          0.7829,
+          0.9008,
+          0.9187
+        ],
+        "loss": [
+          0.4579,
+          0.2685,
+          0.2251
+        ],
+        "val_accuracy": [
+          0.6709,
+          0.681,
+          0.6725
+        ],
+        "val_loss": [
+          0.5739,
+          0.6383,
+          0.7455
+        ]
+      },
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.8438,
+        "precision": 0.8663,
+        "recall": 0.8144,
+        "f1": 0.8395,
+        "confusion_matrix": [
+          [
+            10794,
+            1564
+          ],
+          [
+            2309,
+            10130
+          ]
+        ],
+        "roc_auc": 0.9206
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.728,
+        "precision": 0.7143,
+        "recall": 0.7598,
+        "f1": 0.7364,
+        "confusion_matrix": [
+          [
+            371,
+            162
+          ],
+          [
+            128,
+            405
+          ]
+        ],
+        "roc_auc": 0.7941
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.5654,
+        "precision": 0.6295,
+        "recall": 0.318,
+        "f1": 0.4225,
+        "confusion_matrix": [
+          [
+            2032,
+            468
+          ],
+          [
+            1705,
+            795
+          ]
+        ],
+        "roc_auc": 0.5961
+      }
+    },
+    {
+      "name": "D2_IMDB_plus_RT",
+      "arch": "lstm",
+      "train_rows": 29588,
+      "max_len": 200,
+      "truncation": "post",
+      "params": 3889473,
+      "epochs_ran": 3,
+      "train_seconds": 13.0,
+      "inference_ms_per_review": 0.0831,
+      "history": {
+        "accuracy": [
+          0.7567,
+          0.8635,
+          0.8962
+        ],
+        "loss": [
+          0.5041,
+          0.3371,
+          0.2682
+        ],
+        "val_accuracy": [
+          0.6701,
+          0.6535,
+          0.6574
+        ],
+        "val_loss": [
+          0.6051,
+          0.7367,
+          0.7499
+        ]
+      },
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.8463,
+        "precision": 0.8495,
+        "recall": 0.843,
+        "f1": 0.8462,
+        "confusion_matrix": [
+          [
+            10500,
+            1858
+          ],
+          [
+            1953,
+            10486
+          ]
+        ],
+        "roc_auc": 0.9169
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.772,
+        "precision": 0.7627,
+        "recall": 0.7899,
+        "f1": 0.776,
+        "confusion_matrix": [
+          [
+            402,
+            131
+          ],
+          [
+            112,
+            421
+          ]
+        ],
+        "roc_auc": 0.8436
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.5538,
+        "precision": 0.6219,
+        "recall": 0.2744,
+        "f1": 0.3808,
+        "confusion_matrix": [
+          [
+            2083,
+            417
+          ],
+          [
+            1814,
+            686
+          ]
+        ],
+        "roc_auc": 0.5838
+      }
+    },
+    {
+      "name": "D3_EN_plus_OPUS_Ceviri",
+      "arch": "lstm",
+      "train_rows": 35588,
+      "max_len": 200,
+      "truncation": "post",
+      "params": 3889473,
+      "epochs_ran": 3,
+      "train_seconds": 15.17,
+      "inference_ms_per_review": 0.0836,
+      "history": {
+        "accuracy": [
+          0.7645,
+          0.8659,
+          0.8948
+        ],
+        "loss": [
+          0.4889,
+          0.331,
+          0.2723
+        ],
+        "val_accuracy": [
+          0.8065,
+          0.7904,
+          0.7848
+        ],
+        "val_loss": [
+          0.4417,
+          0.4846,
+          0.531
+        ]
+      },
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.8444,
+        "precision": 0.8372,
+        "recall": 0.8564,
+        "f1": 0.8467,
+        "confusion_matrix": [
+          [
+            10286,
+            2072
+          ],
+          [
+            1786,
+            10653
+          ]
+        ],
+        "roc_auc": 0.9185
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.773,
+        "precision": 0.7405,
+        "recall": 0.8405,
+        "f1": 0.7873,
+        "confusion_matrix": [
+          [
+            376,
+            157
+          ],
+          [
+            85,
+            448
+          ]
+        ],
+        "roc_auc": 0.8575
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.7692,
+        "precision": 0.8023,
+        "recall": 0.7144,
+        "f1": 0.7558,
+        "confusion_matrix": [
+          [
+            2060,
+            440
+          ],
+          [
+            714,
+            1786
+          ]
+        ],
+        "roc_auc": 0.8428
+      }
+    },
+    {
+      "name": "D4_EN_plus_Gercek_TR",
+      "arch": "lstm",
+      "train_rows": 66988,
+      "max_len": 200,
+      "truncation": "post",
+      "params": 3889473,
+      "epochs_ran": 3,
+      "train_seconds": 25.18,
+      "inference_ms_per_review": 0.0838,
+      "history": {
+        "accuracy": [
+          0.8253,
+          0.8994,
+          0.9251
+        ],
+        "loss": [
+          0.3935,
+          0.2583,
+          0.2018
+        ],
+        "val_accuracy": [
+          0.8822,
+          0.8812,
+          0.8764
+        ],
+        "val_loss": [
+          0.297,
+          0.3051,
+          0.3634
+        ]
+      },
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.8463,
+        "precision": 0.8142,
+        "recall": 0.8987,
+        "f1": 0.8544,
+        "confusion_matrix": [
+          [
+            9807,
+            2551
+          ],
+          [
+            1260,
+            11179
+          ]
+        ],
+        "roc_auc": 0.9229
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.7758,
+        "precision": 0.7386,
+        "recall": 0.8537,
+        "f1": 0.792,
+        "confusion_matrix": [
+          [
+            372,
+            161
+          ],
+          [
+            78,
+            455
+          ]
+        ],
+        "roc_auc": 0.866
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.884,
+        "precision": 0.8915,
+        "recall": 0.8744,
+        "f1": 0.8829,
+        "confusion_matrix": [
+          [
+            2234,
+            266
+          ],
+          [
+            314,
+            2186
+          ]
+        ],
+        "roc_auc": 0.9453
+      }
+    },
+    {
+      "name": "D5_Hepsi_LSTM",
+      "arch": "lstm",
+      "train_rows": 79506,
+      "max_len": 200,
+      "truncation": "post",
+      "params": 3889473,
+      "epochs_ran": 3,
+      "train_seconds": 29.3,
+      "inference_ms_per_review": 0.0834,
+      "history": {
+        "accuracy": [
+          0.8255,
+          0.897,
+          0.9224
+        ],
+        "loss": [
+          0.3962,
+          0.2621,
+          0.2076
+        ],
+        "val_accuracy": [
+          0.8855,
+          0.8691,
+          0.869
+        ],
+        "val_loss": [
+          0.2937,
+          0.3189,
+          0.3528
+        ]
+      },
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.8487,
+        "precision": 0.854,
+        "recall": 0.8424,
+        "f1": 0.8482,
+        "confusion_matrix": [
+          [
+            10567,
+            1791
+          ],
+          [
+            1960,
+            10479
+          ]
+        ],
+        "roc_auc": 0.9208
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.7758,
+        "precision": 0.7644,
+        "recall": 0.7974,
+        "f1": 0.7805,
+        "confusion_matrix": [
+          [
+            402,
+            131
+          ],
+          [
+            108,
+            425
+          ]
+        ],
+        "roc_auc": 0.8532
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.8762,
+        "precision": 0.88,
+        "recall": 0.8712,
+        "f1": 0.8756,
+        "confusion_matrix": [
+          [
+            2203,
+            297
+          ],
+          [
+            322,
+            2178
+          ]
+        ],
+        "roc_auc": 0.9434
+      }
+    },
+    {
+      "name": "D_KONTROL_AyniBoyut",
+      "arch": "lstm",
+      "train_rows": 21061,
+      "max_len": 200,
+      "truncation": "post",
+      "params": 3889473,
+      "epochs_ran": 3,
+      "train_seconds": 10.23,
+      "inference_ms_per_review": 0.0837,
+      "history": {
+        "accuracy": [
+          0.7621,
+          0.8978,
+          0.9283
+        ],
+        "loss": [
+          0.4907,
+          0.2655,
+          0.194
+        ],
+        "val_accuracy": [
+          0.8593,
+          0.856,
+          0.854
+        ],
+        "val_loss": [
+          0.3486,
+          0.369,
+          0.4272
+        ]
+      },
+      "en_test": {
+        "n": 24797,
+        "accuracy": 0.8234,
+        "precision": 0.8149,
+        "recall": 0.8383,
+        "f1": 0.8265,
+        "confusion_matrix": [
+          [
+            9990,
+            2368
+          ],
+          [
+            2011,
+            10428
+          ]
+        ],
+        "roc_auc": 0.899
+      },
+      "en_rt_test": {
+        "n": 1066,
+        "accuracy": 0.7458,
+        "precision": 0.7086,
+        "recall": 0.8349,
+        "f1": 0.7666,
+        "confusion_matrix": [
+          [
+            350,
+            183
+          ],
+          [
+            88,
+            445
+          ]
+        ],
+        "roc_auc": 0.8324
+      },
+      "tr_test": {
+        "n": 5000,
+        "accuracy": 0.8544,
+        "precision": 0.8286,
+        "recall": 0.8936,
+        "f1": 0.8599,
+        "confusion_matrix": [
+          [
+            2038,
+            462
+          ],
+          [
+            266,
+            2234
+          ]
+        ],
+        "roc_auc": 0.9292
+      }
+    }
+  ],
+  "bilstm": {
+    "name": "BiLSTM_hepsi",
+    "arch": "bilstm",
+    "train_rows": 79506,
+    "max_len": 200,
+    "truncation": "post",
+    "params": 3938945,
+    "epochs_ran": 3,
+    "train_seconds": 48.31,
+    "inference_ms_per_review": 0.1011,
+    "history": {
+      "accuracy": [
+        0.8341,
+        0.9058,
+        0.9375
+      ],
+      "loss": [
+        0.3739,
+        0.2385,
+        0.1669
+      ],
+      "val_accuracy": [
+        0.8829,
+        0.8821,
+        0.871
+      ],
+      "val_loss": [
+        0.2842,
+        0.3011,
+        0.3907
+      ]
+    },
+    "en_test": {
+      "n": 24797,
+      "accuracy": 0.8457,
+      "precision": 0.8865,
+      "recall": 0.794,
+      "f1": 0.8377,
+      "confusion_matrix": [
+        [
+          11094,
+          1264
+        ],
+        [
+          2562,
+          9877
+        ]
+      ],
+      "roc_auc": 0.929
+    },
+    "en_rt_test": {
+      "n": 1066,
+      "accuracy": 0.7608,
+      "precision": 0.7613,
+      "recall": 0.7598,
+      "f1": 0.7606,
+      "confusion_matrix": [
+        [
+          406,
+          127
+        ],
+        [
+          128,
+          405
+        ]
+      ],
+      "roc_auc": 0.8589
+    },
+    "tr_test": {
+      "n": 5000,
+      "accuracy": 0.88,
+      "precision": 0.8929,
+      "recall": 0.8636,
+      "f1": 0.878,
+      "confusion_matrix": [
+        [
+          2241,
+          259
+        ],
+        [
+          341,
+          2159
+        ]
+      ],
+      "roc_auc": 0.9468
+    }
+  },
+  "gru": {
+    "name": "GRU_hepsi",
+    "arch": "gru",
+    "train_rows": 79506,
+    "max_len": 200,
+    "truncation": "post",
+    "params": 3877313,
+    "epochs_ran": 3,
+    "train_seconds": 29.25,
+    "inference_ms_per_review": 0.0838,
+    "history": {
+      "accuracy": [
+        0.8188,
+        0.9037,
+        0.9338
+      ],
+      "loss": [
+        0.4,
+        0.2502,
+        0.1824
+      ],
+      "val_accuracy": [
+        0.8841,
+        0.8827,
+        0.8852
+      ],
+      "val_loss": [
+        0.2955,
+        0.2983,
+        0.3261
+      ]
+    },
+    "en_test": {
+      "n": 24797,
+      "accuracy": 0.8381,
+      "precision": 0.8904,
+      "recall": 0.7723,
+      "f1": 0.8272,
+      "confusion_matrix": [
+        [
+          11176,
+          1182
+        ],
+        [
+          2832,
+          9607
+        ]
+      ],
+      "roc_auc": 0.9226
+    },
+    "en_rt_test": {
+      "n": 1066,
+      "accuracy": 0.7814,
+      "precision": 0.7988,
+      "recall": 0.7523,
+      "f1": 0.7749,
+      "confusion_matrix": [
+        [
+          432,
+          101
+        ],
+        [
+          132,
+          401
+        ]
+      ],
+      "roc_auc": 0.8608
+    },
+    "tr_test": {
+      "n": 5000,
+      "accuracy": 0.8786,
+      "precision": 0.8962,
+      "recall": 0.8564,
+      "f1": 0.8758,
+      "confusion_matrix": [
+        [
+          2252,
+          248
+        ],
+        [
+          359,
+          2141
+        ]
+      ],
+      "roc_auc": 0.9457
+    }
+  },
+  "cnn1d": {
+    "name": "CNN1D_hepsi",
+    "arch": "cnn1d",
+    "train_rows": 79506,
+    "max_len": 200,
+    "truncation": "post",
+    "params": 3901633,
+    "epochs_ran": 3,
+    "train_seconds": 14.74,
+    "inference_ms_per_review": 0.0937,
+    "history": {
+      "accuracy": [
+        0.8049,
+        0.8989,
+        0.9416
+      ],
+      "loss": [
+        0.4151,
+        0.2518,
+        0.1622
+      ],
+      "val_accuracy": [
+        0.883,
+        0.8832,
+        0.8771
+      ],
+      "val_loss": [
+        0.2875,
+        0.291,
+        0.3315
+      ]
+    },
+    "en_test": {
+      "n": 24797,
+      "accuracy": 0.848,
+      "precision": 0.8503,
+      "recall": 0.846,
+      "f1": 0.8482,
+      "confusion_matrix": [
+        [
+          10505,
+          1853
+        ],
+        [
+          1915,
+          10524
+        ]
+      ],
+      "roc_auc": 0.9279
+    },
+    "en_rt_test": {
+      "n": 1066,
+      "accuracy": 0.7814,
+      "precision": 0.7604,
+      "recall": 0.8218,
+      "f1": 0.7899,
+      "confusion_matrix": [
+        [
+          395,
+          138
+        ],
+        [
+          95,
+          438
+        ]
+      ],
+      "roc_auc": 0.868
+    },
+    "tr_test": {
+      "n": 5000,
+      "accuracy": 0.8828,
+      "precision": 0.8878,
+      "recall": 0.8764,
+      "f1": 0.882,
+      "confusion_matrix": [
+        [
+          2223,
+          277
+        ],
+        [
+          309,
+          2191
+        ]
+      ],
+      "roc_auc": 0.9475
+    }
+  },
+  "lstm_pulse_trained": {
+    "name": "LSTM_nabiz_egitimli",
+    "arch": "lstm",
+    "train_rows": 79506,
+    "max_len": 200,
+    "truncation": "post",
+    "params": 3889473,
+    "epochs_ran": 3,
+    "train_seconds": 29.77,
+    "inference_ms_per_review": 0.0844,
+    "history": {
+      "accuracy": [
+        0.8031,
+        0.876,
+        0.9025
+      ],
+      "loss": [
+        0.4272,
+        0.299,
+        0.2399
+      ],
+      "val_accuracy": [
+        0.8759,
+        0.8767,
+        0.8632
+      ],
+      "val_loss": [
+        0.3042,
+        0.3042,
+        0.3512
+      ]
+    },
+    "en_test": {
+      "n": 24797,
+      "accuracy": 0.8333,
+      "precision": 0.8923,
+      "recall": 0.7593,
+      "f1": 0.8204,
+      "confusion_matrix": [
+        [
+          11218,
+          1140
+        ],
+        [
+          2994,
+          9445
+        ]
+      ],
+      "roc_auc": 0.919
+    },
+    "en_rt_test": {
+      "n": 1066,
+      "accuracy": 0.7589,
+      "precision": 0.7575,
+      "recall": 0.7617,
+      "f1": 0.7596,
+      "confusion_matrix": [
+        [
+          403,
+          130
+        ],
+        [
+          127,
+          406
+        ]
+      ],
+      "roc_auc": 0.8449
+    },
+    "tr_test": {
+      "n": 5000,
+      "accuracy": 0.8758,
+      "precision": 0.8715,
+      "recall": 0.8816,
+      "f1": 0.8765,
+      "confusion_matrix": [
+        [
+          2175,
+          325
+        ],
+        [
+          296,
+          2204
+        ]
+      ],
+      "roc_auc": 0.9422
+    }
+  },
+  "transformer_xlmr": {
+    "name": "XLM-RoBERTa-base",
+    "arch": "transformer",
+    "train_rows": 20000,
+    "params": 278045186,
+    "train_seconds": 357.34,
+    "inference_ms_per_review": 1.921,
+    "en_test": {
+      "n": 24797,
+      "accuracy": 0.9112,
+      "precision": 0.9034,
+      "recall": 0.9215,
+      "f1": 0.9123,
+      "confusion_matrix": [
+        [
+          11132,
+          1226
+        ],
+        [
+          977,
+          11462
+        ]
+      ],
+      "roc_auc": 0.9701
+    },
+    "en_rt_test": {
+      "n": 1066,
+      "accuracy": 0.8499,
+      "precision": 0.8499,
+      "recall": 0.8499,
+      "f1": 0.8499,
+      "confusion_matrix": [
+        [
+          453,
+          80
+        ],
+        [
+          80,
+          453
+        ]
+      ],
+      "roc_auc": 0.9201
+    },
+    "tr_test": {
+      "n": 5000,
+      "accuracy": 0.897,
+      "precision": 0.8878,
+      "recall": 0.9088,
+      "f1": 0.8982,
+      "confusion_matrix": [
+        [
+          2213,
+          287
+        ],
+        [
+          228,
+          2272
+        ]
+      ],
+      "roc_auc": 0.9575
+    }
+  },
+  "length_exp_B": {
+    "en_imdb": {
+      "kisa_<=100": {
+        "n": 3094,
+        "lstm": {
+          "n": 3094,
+          "accuracy": 0.8788,
+          "precision": 0.8965,
+          "recall": 0.8766,
+          "f1": 0.8865,
+          "confusion_matrix": [
+            [
+              1255,
+              169
+            ],
+            [
+              206,
+              1464
+            ]
+          ],
+          "roc_auc": 0.9488
+        },
+        "xlmr": {
+          "n": 3094,
+          "accuracy": 0.9312,
+          "precision": 0.9268,
+          "recall": 0.9473,
+          "f1": 0.9369,
+          "confusion_matrix": [
+            [
+              1299,
+              125
+            ],
+            [
+              88,
+              1582
+            ]
+          ],
+          "roc_auc": 0.9768
+        }
+      },
+      "orta_101_300": {
+        "n": 16269,
+        "lstm": {
+          "n": 16269,
+          "accuracy": 0.867,
+          "precision": 0.8712,
+          "recall": 0.8579,
+          "f1": 0.8645,
+          "confusion_matrix": [
+            [
+              7205,
+              1020
+            ],
+            [
+              1143,
+              6901
+            ]
+          ],
+          "roc_auc": 0.9356
+        },
+        "xlmr": {
+          "n": 16269,
+          "accuracy": 0.9271,
+          "precision": 0.9177,
+          "recall": 0.9366,
+          "f1": 0.927,
+          "confusion_matrix": [
+            [
+              7549,
+              676
+            ],
+            [
+              510,
+              7534
+            ]
+          ],
+          "roc_auc": 0.9786
+        }
+      },
+      "uzun_>300": {
+        "n": 5434,
+        "lstm": {
+          "n": 5434,
+          "accuracy": 0.7768,
+          "precision": 0.7784,
+          "recall": 0.7758,
+          "f1": 0.7771,
+          "confusion_matrix": [
+            [
+              2107,
+              602
+            ],
+            [
+              611,
+              2114
+            ]
+          ],
+          "roc_auc": 0.8454
+        },
+        "xlmr": {
+          "n": 5434,
+          "accuracy": 0.852,
+          "precision": 0.8466,
+          "recall": 0.8609,
+          "f1": 0.8537,
+          "confusion_matrix": [
+            [
+              2284,
+              425
+            ],
+            [
+              379,
+              2346
+            ]
+          ],
+          "roc_auc": 0.9286
+        }
+      }
+    },
+    "tr_beyazperde": {
+      "kisa_<=20": {
+        "n": 1972,
+        "lstm": {
+          "n": 1972,
+          "accuracy": 0.8656,
+          "precision": 0.8696,
+          "recall": 0.8687,
+          "f1": 0.8691,
+          "confusion_matrix": [
+            [
+              827,
+              132
+            ],
+            [
+              133,
+              880
+            ]
+          ],
+          "roc_auc": 0.9423
+        },
+        "xlmr": {
+          "n": 1972,
+          "accuracy": 0.8889,
+          "precision": 0.8825,
+          "recall": 0.9042,
+          "f1": 0.8932,
+          "confusion_matrix": [
+            [
+              837,
+              122
+            ],
+            [
+              97,
+              916
+            ]
+          ],
+          "roc_auc": 0.9557
+        }
+      },
+      "orta_21_60": {
+        "n": 2203,
+        "lstm": {
+          "n": 2203,
+          "accuracy": 0.8929,
+          "precision": 0.9017,
+          "recall": 0.8803,
+          "f1": 0.8908,
+          "confusion_matrix": [
+            [
+              1004,
+              105
+            ],
+            [
+              131,
+              963
+            ]
+          ],
+          "roc_auc": 0.9527
+        },
+        "xlmr": {
+          "n": 2203,
+          "accuracy": 0.906,
+          "precision": 0.8978,
+          "recall": 0.915,
+          "f1": 0.9063,
+          "confusion_matrix": [
+            [
+              995,
+              114
+            ],
+            [
+              93,
+              1001
+            ]
+          ],
+          "roc_auc": 0.9611
+        }
+      },
+      "uzun_>60": {
+        "n": 825,
+        "lstm": {
+          "n": 825,
+          "accuracy": 0.857,
+          "precision": 0.8481,
+          "recall": 0.8524,
+          "f1": 0.8503,
+          "confusion_matrix": [
+            [
+              372,
+              60
+            ],
+            [
+              58,
+              335
+            ]
+          ],
+          "roc_auc": 0.9224
+        },
+        "xlmr": {
+          "n": 825,
+          "accuracy": 0.8921,
+          "precision": 0.8744,
+          "recall": 0.9033,
+          "f1": 0.8886,
+          "confusion_matrix": [
+            [
+              381,
+              51
+            ],
+            [
+              38,
+              355
+            ]
+          ],
+          "roc_auc": 0.952
+        }
+      }
+    },
+    "en_rt_short": {
+      "n": 1066,
+      "lstm": {
+        "n": 1066,
+        "accuracy": 0.7758,
+        "precision": 0.7644,
+        "recall": 0.7974,
+        "f1": 0.7805,
+        "confusion_matrix": [
+          [
+            402,
+            131
+          ],
+          [
+            108,
+            425
+          ]
+        ],
+        "roc_auc": 0.8532
+      },
+      "xlmr": {
+        "n": 1066,
+        "accuracy": 0.8499,
+        "precision": 0.8499,
+        "recall": 0.8499,
+        "f1": 0.8499,
+        "confusion_matrix": [
+          [
+            453,
+            80
+          ],
+          [
+            80,
+            453
+          ]
+        ],
+        "roc_auc": 0.9201
+      }
+    }
+  },
+  "length_exp_A": [
+    {
+      "max_len": 50,
+      "en_trunc_pct": 97.8,
+      "tr_trunc_pct": 21.9,
+      "en_f1_mean": 0.7537,
+      "en_f1_std": 0.01,
+      "rt_f1_mean": 0.765,
+      "tr_f1_mean": 0.8688,
+      "tr_f1_std": 0.0022,
+      "train_sec_mean": 18.2
+    },
+    {
+      "max_len": 100,
+      "en_trunc_pct": 88.3,
+      "tr_trunc_pct": 7.1,
+      "en_f1_mean": 0.8097,
+      "en_f1_std": 0.002,
+      "rt_f1_mean": 0.7731,
+      "tr_f1_mean": 0.8773,
+      "tr_f1_std": 0.0012,
+      "train_sec_mean": 22.0
+    },
+    {
+      "max_len": 200,
+      "en_trunc_pct": 41.9,
+      "tr_trunc_pct": 2.1,
+      "en_f1_mean": 0.8424,
+      "en_f1_std": 0.0059,
+      "rt_f1_mean": 0.7746,
+      "tr_f1_mean": 0.88,
+      "tr_f1_std": 0.0015,
+      "train_sec_mean": 32.9
+    },
+    {
+      "max_len": 300,
+      "en_trunc_pct": 23.1,
+      "tr_trunc_pct": 1.1,
+      "en_f1_mean": 0.8553,
+      "en_f1_std": 0.0093,
+      "rt_f1_mean": 0.7763,
+      "tr_f1_mean": 0.879,
+      "tr_f1_std": 0.0043,
+      "train_sec_mean": 41.7
+    },
+    {
+      "max_len": 500,
+      "en_trunc_pct": 8.2,
+      "tr_trunc_pct": 0.4,
+      "en_f1_mean": 0.8652,
+      "en_f1_std": 0.0064,
+      "rt_f1_mean": 0.7654,
+      "tr_f1_mean": 0.877,
+      "tr_f1_std": 0.0015,
+      "train_sec_mean": 57.4
+    }
+  ],
+  "length_exp_C": [
+    {
+      "max_len": 100,
+      "truncation": "post",
+      "imdb_f1": 0.8124,
+      "rt_f1": 0.7709,
+      "tr_f1": 0.878
+    },
+    {
+      "max_len": 100,
+      "truncation": "pre",
+      "imdb_f1": 0.8262,
+      "rt_f1": 0.7703,
+      "tr_f1": 0.8719
+    },
+    {
+      "max_len": 200,
+      "truncation": "post",
+      "imdb_f1": 0.8516,
+      "rt_f1": 0.7742,
+      "tr_f1": 0.8787
+    },
+    {
+      "max_len": 200,
+      "truncation": "pre",
+      "imdb_f1": 0.8353,
+      "rt_f1": 0.7542,
+      "tr_f1": 0.874
+    }
+  ],
+  "sample_pulse": {
+    "text": "ilk başta sıkıcı ve yavaş sandım ama oyunculuk ve sonu harika çıktı kesinlikle izleyin",
+    "tokens": [
+      "ilk",
+      "başta",
+      "sıkıcı",
+      "ve",
+      "yavaş",
+      "sandım",
+      "ama",
+      "oyunculuk",
+      "ve",
+      "sonu",
+      "harika",
+      "çıktı",
+      "kesinlikle",
+      "izleyin"
+    ],
+    "probs": [
+      0.5164,
+      0.6202,
+      0.1016,
+      0.159,
+      0.1384,
+      0.1144,
+      0.1565,
+      0.1147,
+      0.1661,
+      0.1672,
+      0.628,
+      0.5698,
+      0.6794,
+      0.8704
+    ]
+  },
+  "early_decision": {
+    "tr": {
+      "n": 200,
+      "median_stab_word": 3.0,
+      "mean_stab_word": 7.42,
+      "median_stab_ratio": 0.143,
+      "pos_median": 2.0,
+      "neg_median": 3.5
+    },
+    "en_imdb": {
+      "n": 200,
+      "median_stab_word": 13.5,
+      "mean_stab_word": 16.36,
+      "median_stab_ratio": 0.35,
+      "pos_median": 14.0,
+      "neg_median": 13.0
+    },
+    "en_rt": {
+      "n": 200,
+      "median_stab_word": 5.5,
+      "mean_stab_word": 8.33,
+      "median_stab_ratio": 0.333,
+      "pos_median": 5.0,
+      "neg_median": 6.0
+    }
+  },
+  "turkish_learning_curve": [
+    {
+      "tr_train_n": 0,
+      "lstm_tr_f1": 0.4545,
+      "lstm_tr_acc": 0.5468
+    },
+    {
+      "tr_train_n": 500,
+      "lstm_tr_f1": 0.7789,
+      "lstm_tr_acc": 0.7698
+    },
+    {
+      "tr_train_n": 1000,
+      "lstm_tr_f1": 0.8011,
+      "lstm_tr_acc": 0.812
+    },
+    {
+      "tr_train_n": 5000,
+      "lstm_tr_f1": 0.8364,
+      "lstm_tr_acc": 0.8434
+    },
+    {
+      "tr_train_n": 10000,
+      "lstm_tr_f1": 0.8543,
+      "lstm_tr_acc": 0.8604
+    }
+  ],
+  "typo_robustness_lstm": {
+    "en_imdb": {
+      "pct_0": 0.8482,
+      "pct_5": 0.8466,
+      "pct_10": 0.8458,
+      "pct_20": 0.8436
+    },
+    "tr": {
+      "pct_0": 0.8756,
+      "pct_5": 0.8767,
+      "pct_10": 0.8751,
+      "pct_20": 0.8642,
+      "ascii_no_diacritics": 0.8603
+    }
+  },
+  "uncertainty_sweep_val": [
+    {
+      "low": 0.5,
+      "high": 0.5,
+      "coverage": 1.0,
+      "decided_acc": 0.8759
+    },
+    {
+      "low": 0.45,
+      "high": 0.55,
+      "coverage": 0.9692,
+      "decided_acc": 0.8873
+    },
+    {
+      "low": 0.4,
+      "high": 0.6,
+      "coverage": 0.9385,
+      "decided_acc": 0.8982
+    },
+    {
+      "low": 0.35,
+      "high": 0.65,
+      "coverage": 0.9112,
+      "decided_acc": 0.9069
+    },
+    {
+      "low": 0.3,
+      "high": 0.7,
+      "coverage": 0.8801,
+      "decided_acc": 0.9164
+    },
+    {
+      "low": 0.25,
+      "high": 0.75,
+      "coverage": 0.8438,
+      "decided_acc": 0.9252
+    }
+  ],
+  "ambiguous_3star_tr": {
+    "n": 597,
+    "pct_kararsiz_04_06": 11.39,
+    "pct_olumlu_>=06": 45.23,
+    "pct_olumsuz_<=04": 43.38
+  },
+  "multitask_irony_exp": {
+    "en_test_sent": {
+      "n": 24797,
+      "accuracy": 0.8075,
+      "precision": 0.7849,
+      "recall": 0.849,
+      "f1": 0.8157,
+      "confusion_matrix": [
+        [
+          9463,
+          2895
+        ],
+        [
+          1878,
+          10561
+        ]
+      ],
+      "roc_auc": 0.8758
+    },
+    "tr_test_sent": {
+      "n": 5000,
+      "accuracy": 0.854,
+      "precision": 0.8449,
+      "recall": 0.8672,
+      "f1": 0.8559,
+      "confusion_matrix": [
+        [
+          2102,
+          398
+        ],
+        [
+          332,
+          2168
+        ]
+      ],
+      "roc_auc": 0.9244
+    },
+    "semeval_irony_en_test": {
+      "n": 784,
+      "accuracy": 0.5344,
+      "precision": 0.4049,
+      "recall": 0.3698,
+      "f1": 0.3866,
+      "confusion_matrix": [
+        [
+          304,
+          169
+        ],
+        [
+          196,
+          115
+        ]
+      ],
+      "roc_auc": 0.4887
+    },
+    "ironytr_tr_test": {
+      "n": 120,
+      "accuracy": 0.5167,
+      "precision": 0.5385,
+      "recall": 0.2333,
+      "f1": 0.3256,
+      "confusion_matrix": [
+        [
+          48,
+          12
+        ],
+        [
+          46,
+          14
+        ]
+      ],
+      "roc_auc": 0.5506
+    }
+  },
+  "hard_reviews_lstm": {
+    "en_argo": {
+      "n": 120,
+      "accuracy": 0.8167,
+      "precision": 0.9524,
+      "recall": 0.6667,
+      "f1": 0.7843,
+      "confusion_matrix": [
+        [
+          58,
+          2
+        ],
+        [
+          20,
+          40
+        ]
+      ],
+      "roc_auc": 0.8886
+    },
+    "en_karisik_duygu": {
+      "n": 120,
+      "accuracy": 0.7833,
+      "precision": 0.84,
+      "recall": 0.7,
+      "f1": 0.7636,
+      "confusion_matrix": [
+        [
+          52,
+          8
+        ],
+        [
+          18,
+          42
+        ]
+      ],
+      "roc_auc": 0.8658
+    },
+    "en_olumsuzluk": {
+      "n": 120,
+      "accuracy": 0.725,
+      "precision": 0.8293,
+      "recall": 0.5667,
+      "f1": 0.6733,
+      "confusion_matrix": [
+        [
+          53,
+          7
+        ],
+        [
+          26,
+          34
+        ]
+      ],
+      "roc_auc": 0.8031
+    },
+    "tr_argo": {
+      "n": 111,
+      "accuracy": 0.8288,
+      "precision": 0.9444,
+      "recall": 0.6667,
+      "f1": 0.7816,
+      "confusion_matrix": [
+        [
+          58,
+          2
+        ],
+        [
+          17,
+          34
+        ]
+      ],
+      "roc_auc": 0.9065
+    },
+    "tr_emoji": {
+      "n": 120,
+      "accuracy": 0.8917,
+      "precision": 0.873,
+      "recall": 0.9167,
+      "f1": 0.8943,
+      "confusion_matrix": [
+        [
+          52,
+          8
+        ],
+        [
+          5,
+          55
+        ]
+      ],
+      "roc_auc": 0.9211
+    },
+    "tr_karisik_duygu": {
+      "n": 120,
+      "accuracy": 0.85,
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1": 0.8421,
+      "confusion_matrix": [
+        [
+          54,
+          6
+        ],
+        [
+          12,
+          48
+        ]
+      ],
+      "roc_auc": 0.9314
+    },
+    "tr_olumsuzluk": {
+      "n": 56,
+      "accuracy": 0.8393,
+      "precision": 0.9143,
+      "recall": 0.8421,
+      "f1": 0.8767,
+      "confusion_matrix": [
+        [
+          15,
+          3
+        ],
+        [
+          6,
+          32
+        ]
+      ],
+      "roc_auc": 0.9532
+    }
+  },
+  "errors_25": [
+    {
+      "lang": "tr",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.003,
+      "len_tokens": 58,
+      "snippet": "Acaba niye böyle bir film çektiler? Kimse uyarmadı mı abi bu ne, ne yaptınız siz diye? Vizyona girmeden önce kimse izlemedi mi? Direkt \"abi alın işte film ya aman yaptık oldu koy gitsin\" kafası mı yaş"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.995,
+      "len_tokens": 45,
+      "snippet": "İzlenilmesi gereken filmlerdendir kendileri. Filmin çekildiği mekanlar, Emilia'nın kıyafetleri çok iyiydi. Duygu sömürüsü yapılmamış, az da olsa klişe barındıran ama içinizi ısıtacak, sizi hikayenin i"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.995,
+      "len_tokens": 12,
+      "snippet": "michael mann filmlerinin en iyilerinden.film çok eğlenceli zekice kurgulanmış çok başarılı"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.993,
+      "len_tokens": 43,
+      "snippet": "Açıkçası Zac Efron'u o kadar beğenmezdim, ama bu filmde öbür filmlerinden daha çok beğendim, Seth Rogen ve Rose Bryne çok komik ikili olmuşlar, ilk bölümünü çok beğensem de, ikinci bölüm de klişe gele"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.993,
+      "len_tokens": 49,
+      "snippet": "Turk sinemasında bunu görmeyi gerçekten çok istiyorum . İyi bir konu ve sağlam kurgulanacaginada eminim . Turk sinemasinda çığlık seslerinden muskalardan ve dramadan bikmis biri olarak böyle bi hikaye"
+    },
+    {
+      "lang": "tr",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.007,
+      "len_tokens": 33,
+      "snippet": "Filmi izledim ve ana konu güzel ama seneryo çok vasat aynı zamanda sıkıcı en küçük örnek kız babasını eleiyle bulmuş gibi buldu daha maceralı olabilirdi kahin kısmıda saçma üstü saçma zaman kaybı maal"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.993,
+      "len_tokens": 11,
+      "snippet": "İyi köyü güzel :) bence izlenmesi gereken bi film 10/10"
+    },
+    {
+      "lang": "tr",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.009,
+      "len_tokens": 16,
+      "snippet": "Hayatımda gördüğüm en saçma sapan filmdi. Film demeye bin şahit. Kesinlikle gitmeyin. Paranıza yazık....!!!!"
+    },
+    {
+      "lang": "tr",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.01,
+      "len_tokens": 71,
+      "snippet": "Hayatımda izlediğim en sikimsonik filmdi berbat paranla rezil oldum allah balnızı versin berbat bi senaryo ne izledim ben resmen göt ağrısından başka bişey değildi berbat gitmeyin remsne para tuzağı 5"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.99,
+      "len_tokens": 84,
+      "snippet": "film serideki diğer ilk 2 filme oranla daha fazla komedi ve daha fazla aksiyon sahnesi içeriyor. savaş sahneleri gerçekten çok güzel olmuş. oyuncuların performansı yine çok iyi. yine de film \"genel an"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.989,
+      "len_tokens": 43,
+      "snippet": "İhanetin Kaçınılmaz, Aşkın İse Sadece Belli Bir Süreçten İbaret Olduğunu Kanıtlayan Film, Ötesi Yok, İzleyin..Ve Aynı Zamanda İnsan Irkının Nefsine Yenilme Tutkusu İle Muhteşem Zaafları Gözler Önünde "
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.987,
+      "len_tokens": 37,
+      "snippet": "jean seberg'e bu filmde aşık olabilirisiniz....daha sonra hayatını ve yıkımlarını okuduktan sonra tekrar aşık olabilirsiniz...\r \r belmondo ve seberg'in serseriliklerini godard'ın üslubuyla perdeden iz"
+    },
+    {
+      "lang": "tr",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.986,
+      "len_tokens": 40,
+      "snippet": "az önce fragmanı izledim ve açıkçası çok etkilendim.. gerçekten güzel bir iş çıkmış. haluk bilginer'in isminin afişte yazması bile yeter benim için ki bu filmdede yine oyunculuğunu konuşturmuş.. bence"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.007,
+      "len_tokens": 443,
+      "snippet": "Now here is a movie that does something that hasn't been done in a long time. It take ten or so different elements that we're already familiar with (Vampires, martial arts, a techno beat, top-o-the-li"
+    },
+    {
+      "lang": "en",
+      "true": 0,
+      "pred": 1,
+      "prob_pos": 0.99,
+      "len_tokens": 82,
+      "snippet": "This movie was pure genius. John Waters is brilliant. It is hilarious and I am not sick of it even after seeing it about 20 times since I bought it a few months ago. The acting is great, although Rick"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.01,
+      "len_tokens": 140,
+      "snippet": "A small-town schoolteacher (Geena Davis) slowly begins to realize that she has suffered amnesia and really use to be a secret government assassin! Soon, there are men after her and a small-time privat"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.01,
+      "len_tokens": 463,
+      "snippet": "Being raised at the time this movie was released has probably influenced my shallow mind, but still, this isn't a bad movie by any means. It's a movie about a hostage situation involving a prep school"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.012,
+      "len_tokens": 182,
+      "snippet": "E. Elias Merhige's existentialist experiment in the enduring is definitely one hell of a boring watch. This is like something Alexander de Large was forced to watch in \"A Clockwork Orange.\" But, despi"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.012,
+      "len_tokens": 228,
+      "snippet": "Halloween 666 (1995) The producer's cut review!<br /><br />Halloween 666 starts of with a recap of the horrific ending to Part five. If you thought the last chapter was dark, this one will really blow"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.013,
+      "len_tokens": 467,
+      "snippet": "Back in the 70's, a small-time Texas filmmaker named S.F. Brownrigg directed a handful of surprisingly decent low-budget drive-in horror flicks which seem to have developed a small cult following over"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.014,
+      "len_tokens": 411,
+      "snippet": "Campfire Tales (1997)<br /><br />An excellent peace of work. Everything about this film is just perfect.<br /><br />The film has a great cast as you can see from IMDb. The reason i brought the film wa"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.015,
+      "len_tokens": 173,
+      "snippet": "It is more a subtle story of the fact that in Indian household how most decisions are taken by the man, how no attention is paid to the desires of the lady, for example how even when the husband and w"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.015,
+      "len_tokens": 466,
+      "snippet": "I do not think that this movie deserves the low rating that most will give it. It's one of the best \"teenager\" horror films I've ever seen; and that's saying a lot. Nothing is left without an explanat"
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.016,
+      "len_tokens": 541,
+      "snippet": "The case history of 'Mulholland Dr.' is known: What should had been another excursion (after 'Twin Peaks') into the rivaled field of TV-series ended up abruptly after completing the pilot. It was too "
+    },
+    {
+      "lang": "en",
+      "true": 1,
+      "pred": 0,
+      "prob_pos": 0.016,
+      "len_tokens": 999,
+      "snippet": "You don't review James Bond movies, you evaluate them, rate them according to how well they meet expectations. There are certain things one has come to expect, even demand of a Bond film and each indi"
+    }
+  ],
+  "tflite_comparison": {
+    "fp32": {
+      "file": "film_nabzi_lstm_fp32.tflite",
+      "size_kb": 15711.2,
+      "size_mb": 15.34,
+      "latency_ms_per_review": 3.107,
+      "max_abs_diff_vs_keras": 0.00012,
+      "sample300_accuracy": 0.86,
+      "sample300_f1": 0.8552
+    },
+    "fp16": {
+      "file": "film_nabzi_lstm_fp16.tflite",
+      "size_kb": 8115.7,
+      "size_mb": 7.93,
+      "latency_ms_per_review": 3.246,
+      "max_abs_diff_vs_keras": 0.00262,
+      "sample300_accuracy": 0.86,
+      "sample300_f1": 0.8552
+    },
+    "dynamic": {
+      "file": "film_nabzi_lstm_dynamic.tflite",
+      "size_kb": 4325.1,
+      "size_mb": 4.22,
+      "latency_ms_per_review": 1.269,
+      "max_abs_diff_vs_keras": 0.01063,
+      "sample300_accuracy": 0.86,
+      "sample300_f1": 0.8552
+    }
+  },
+  "stage2_counts": {
+    "Başlangıç EN Eğitim (IMDB)": 21061,
+    "2. EN Eğitim (Rotten Tomatoes)": 8527,
+    "Çeviri Eğitim (OPUS-MT TR)": 6000,
+    "Gerçek TR Eğitim (TFLai+BP300+HUMIR)": 37400,
+    "Yalnız Eğitim Artırma": 6518,
+    "TOPLAM GENİŞLETİLMİŞ EĞİTİM": 79506,
+    "Kilitli Test: IMDB (Uzun EN)": 24797,
+    "Kilitli Test: Rotten Tomatoes (Kısa EN)": 1066,
+    "Kilitli Test: Beyazperde (Gerçek TR)": 5000
+  }
+}
