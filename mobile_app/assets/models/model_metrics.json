@@ -1,0 +1,12 @@
+{
+  "model_name": "Embedding(128) + Tek Yönlü LSTM(64) [Colab Pro GPU, Nabız Eğitimli]",
+  "en_f1": "0.8204",
+  "tr_f1": "0.8765",
+  "rt_f1": "0.7596",
+  "en_acc": "0.8333",
+  "tr_acc": "0.8758",
+  "size_mb": 4.22,
+  "latency_ms": 1.269,
+  "vocab_size": 30000,
+  "note": "Colab Pro GPU (Film_Nabzı_23_12_26.ipynb) gerçek test skorlarıdır."
+}

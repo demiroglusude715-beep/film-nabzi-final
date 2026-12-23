@@ -1,0 +1,10 @@
+{
+  "max_len": 200,
+  "truncation": "post",
+  "padding": "post",
+  "oov_id": 1,
+  "pad_id": 0,
+  "vocab_size": 30000,
+  "uncertain_low": 0.4,
+  "uncertain_high": 0.6
+}
